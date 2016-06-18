@@ -19,15 +19,6 @@ an _I-DLV_ executable file will be generated in the _build/release_ folder.
 
 _I-DLV_ can interoperates with the state-of-the-art solvers [_wasp_](https://github.com/alviano/wasp) and [_clasp_](https://sourceforge.net/projects/potassco/files/clasp/). Indeed, by default _I-DLV_ output is produced in a numeric format compliant with the mentioned solvers. 
 
-It can be executed in pipeline as:
-
-    ./idlv --silent [filename [filename [...]]] | ./wasp
-
-or
-
-    ./idlv --silent [filename [filename [...]]] | ./clasp
-
-
 To obtain the ground program produced in textual format just type:
  
     ./idlv --silent --t [filename [filename [...]]]
