@@ -1,23 +1,23 @@
 # Home
 
-_I-DLV_ is an ASP instantiator that native support the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ instantiation strategy is based on semi-naive database techniques for avoiding duplicate work which proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large.
+_I-DLV_ is an ASP instantiator that native supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ instantiation strategy is based on semi-naive database techniques proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large.
 
 
 
 # Installation
-You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases) or you can compile it.
+You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases) or you can build it.
 
-In order to compile _I-DLV_ [boost-1.55](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html) and g++-4.9 (or more recent) are required.
+In order to build _I-DLV_ [boost-1.55](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html) and g++-4.9 (or more recent) are required.
 
-If all libraries have been installed just type:
+By typing:
 
         make
 
-If everything goes well you can find the executable program in the _build/release_ folder.
+an _I-DLV_ executable file will be generated in the _build/release_ folder.
 
 # Usage
 
-_I-DLV_ easily interoperates with the state-of-the-art solvers [wasp](https://github.com/alviano/wasp) and [clasp](http://potassco.sourceforge.net/).
+_I-DLV_ can interoperates with the state-of-the-art solvers [wasp](https://github.com/alviano/wasp) and [clasp](http://potassco.sourceforge.net/).
 
 Then if wasp or clasp has been downloaded just type:
 
@@ -28,12 +28,12 @@ or
     ./idlv --silent [filename [filename [...]]] | ./clasp
 
 
-If you want to examine the ground program in textual format instead the numerical format just type:
+To obtain the ground program produced in textual format just type:
  
     ./idlv --silent --t [filename [filename [...]]]
 
 
-# Options
+# Command-line Options
 
 ### Output options 
 * `--silent` suppress the startup banner and blank lines.
@@ -42,6 +42,8 @@ If you want to examine the ground program in textual format instead the numerica
 
 * `--output-format` set the output format: 0=Numeric, 1=Textual.
 
+* `--t` print in the textual mode.
+
 * `--filter` filter the specified predicates with the specified arity. Example: --filter=p1/2,p2/3.
 
 * `--print-rewriting` print the rewritten program.
@@ -49,12 +51,6 @@ If you want to examine the ground program in textual format instead the numerica
 * `--query` print the results of the input query.
 
 ### Grounding options 
-
-* `--hash-type ` set the hash type of objects. Possible values: STL_HASH=0, BOOST_HASH=1, JAVA_HASH=2, MUR_HASH=3, PERL_DJ=4, PERL_B=5.
-
-* `--index-type ` set the index table of object. Possible values: DEFAULT=0, MAP=1, MULTIMAP=2, HASHSET=3, DOUBLEMAP=4.
-
-* `--pred-index-type` set the index type for the given predicates. Example: --pred-index-type=p=1,a=2.
 
 * `--check-edb-duplication` if present, remove duplicate EDB.
 
@@ -84,8 +80,6 @@ If you want to examine the ground program in textual format instead the numerica
 * `--FB ` enable brave reasoning.
 
 * `--no-MS` disable the Magic Sets rewriting.
-
-* `--compact-facts` assign the fact atom a unique index.
 
 ### Statistics options
 
