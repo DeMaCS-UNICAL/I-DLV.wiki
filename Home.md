@@ -2,6 +2,12 @@
 
 _I-DLV_ is an ASP instantiator that native support the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ instantiation strategy is based on semi-naive database techniques for avoiding duplicate work which proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large.
 
+
+1. [Installation](#Installation)
+2. [Options](#Options)
+3. [Annotations](#Annotations)
+4. [Core Team](#Core Team)
+
 # Installation
 You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases) or you can compile it.
 
@@ -99,7 +105,7 @@ If you want to examine the ground program in textual format instead the numerica
 
 # Annotations
 
-_I-DLV_ introduces a new special feature for facilitating system customization and tuning: **annotations ** of ASP
+_I-DLV_ introduces a new special feature for facilitating system customization and tuning: **annotations** of ASP
 code. _I-DLV_ annotations allow to give explicit directions on the internal grounding process, at a more fine-grained level with respect to the command-line options: they "annotate"  the ASP code in a Java-like fashion while embedded in comments, so that the resulting programs can still be given as input to other ASP systems, without any modification. 
 
 Syntactically, all annotation start with the prefix  "%@" and end with a dot ("."). The current _I-DLV_ release supports
