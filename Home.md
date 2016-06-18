@@ -1,6 +1,6 @@
 # I-DLV
 
-_I-DLV_ is an ASP instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ instantiation strategy is based on semi-naive database techniques proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large.
+_I-DLV_ is an ASP instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ core instantiation mechanism is based on semi-naive database techniques that proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large. _I-DLV_ is also a full-fledged deductive database systems, supporting query answering powered by the Magic Sets technique.
 
 
 
