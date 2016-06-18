@@ -17,9 +17,9 @@ an _I-DLV_ executable file will be generated in the _build/release_ folder.
 
 # Usage
 
-_I-DLV_ can interoperates with the state-of-the-art solvers [wasp](https://github.com/alviano/wasp) and [clasp](http://potassco.sourceforge.net/).
+_I-DLV_ can interoperates with the state-of-the-art solvers [_wasp_](https://github.com/alviano/wasp) and [_clasp_](https://sourceforge.net/projects/potassco/files/clasp/). Indeed, by default _I-DLV_ output is produced in a numeric format compliant with the mentioned solvers. 
 
-Then if wasp or clasp has been downloaded just type:
+It can be executed in pipeline as:
 
     ./idlv --silent [filename [filename [...]]] | ./wasp
 
@@ -73,7 +73,7 @@ To obtain the ground program produced in textual format just type:
 
 * `--no-projection` disable the projection rewriting of irrelevant variables.
 
-* `--indexing`  set the indexing terms for the specified predicates. Example: --indexing=p/1={0,1},p/2={2}.
+* `--indexing`  set the indexing terms for the specified predicates. Example: --indexing=p/3={0,1};p/2={1}.
 
 * `--FC ` enable cautious reasoning.
 
