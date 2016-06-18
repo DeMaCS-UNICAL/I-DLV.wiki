@@ -3,10 +3,6 @@
 _I-DLV_ is an ASP instantiator that native support the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ instantiation strategy is based on semi-naive database techniques for avoiding duplicate work which proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large.
 
 
-1. [Installation](#Installation)
-2. [Options](#Options)
-3. [Annotations](#Annotations)
-4. [Core Team](#Core Team)
 
 # Installation
 You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases) or you can compile it.
