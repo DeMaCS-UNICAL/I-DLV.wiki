@@ -73,7 +73,7 @@ To obtain the ground program produced in textual format just type:
 
 * `--no-projection` disable the projection rewriting of irrelevant variables.
 
-* `--indexing`  set the indexing terms for the specified predicates. Example: --indexing=p/3={0,1};p/2={1}.
+* `--indexing`  set the indexing terms for the specified predicates. Example: `--indexing=p/3={0,1};p/2={1}`.
 
 * `--FC ` enable cautious reasoning.
 
