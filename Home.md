@@ -35,7 +35,7 @@ To obtain the ground program produced in textual format just type:
 
 # Command-line Options
 
-### Output options 
+### Output Options 
 * `--silent` suppress the startup banner and blank lines.
 
 * `--no-facts` suppress the printing of EDB.
@@ -50,7 +50,7 @@ To obtain the ground program produced in textual format just type:
 
 * `--query` print the results of the input query.
 
-### Grounding options 
+### Grounding Options 
 
 * `--check-edb-duplication` if present, remove duplicate EDB.
 
@@ -81,13 +81,13 @@ To obtain the ground program produced in textual format just type:
 
 * `--no-MS` disable the Magic Sets rewriting.
 
-### Statistics options
+### Statistics Options
 
 * `--time` print the grounding time of each rule.
 
 * `--gstats` display grounding statistics.
 
-### General options
+### General Options
 
 * `--help`  print this guide and exit.
 
