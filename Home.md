@@ -75,11 +75,52 @@ If you want to examine the ground program in textual format instead the numerica
 
 * `--no-projection` disable the projection rewriting of irrelevant variables.
 
+* `--indexing`  set the indexing terms for the specified predicates. Example: --indexing=p/1={0,1},p/2={2}.
 
+* `--FC ` enable cautious reasoning.
+
+* `--FB ` enable brave reasoning.
+
+* `--no-MS` disable the Magic Sets rewriting.
+
+* `--compact-facts` assign the fact atom a unique index.
+
+### Statistics options
+
+* `--time` print the grounding time of each rule.
+
+* `--gstats` display grounding statistics.
 
 ### General options
 
+* `--help`  print this guide and exit.
+
+* `--stdin`  read input from standard input.
+
 # Annotations
+
+_I-DLV_ introduces a new special feature for facilitating system customization and tuning: **annotations ** of ASP
+code. _I-DLV_ annotations allow to give explicit directions on the internal grounding process, at a more fine-grained level with respect to the command-line options: they "annotate"  the ASP code in a Java-like fashion while embedded in comments, so that the resulting programs can still be given as input to other ASP systems, without any modification. 
+
+Syntactically, all annotation start with the prefix  "%@" and end with a dot ("."). The current _I-DLV_ release supports
+annotations for customizing two of the major aspects of the grounding process, body ordering and indexing; additional options are being developed.
+
+A specific body ordering strategy can be explicitly requested for any rule, simply preceding it with the line:
+
+     %@rule_ordering(@value=Ordering_Type).
+
+where `Ordering_Type` is a number representing an ordering strategy. In addition, it is possible to specify a particular partial order among atoms, no matter the employed ordering strategy, by means of before and after directives. For instance, in the next example _I-DLV_ is forced to always put literals `a(X,Y )` and `X = #count{Z :`
+`c(Z)}}` before literal `f(X,Y )` , whatever the order chosen:
+
+     %@rule_partial_order(@before={a(X,Y),X=#count{Z:c(Z)}},@after={f(X,Y)}).
+
+As for indexing, directives on a per-atom basis can be given; the next annotation, for instance, request that, in the subsequent rule, atom `a(X,Y,Z)` is indexed, if possible, with a double-index on the first and third arguments:
+
+      %@rule_atom_indexed(@atom=a(X,Y,Z),@arguments={0,2}).
+
+
+Multiple preferences can be expressed via different annotations; in case of conflicts, priority is given to the first. In addition, preferences can also be specified at a "global" scope, by replacing the rule directive with the global one. 
+While a rule annotation must precede the intended rule, global annotations can appear at any line in the input program. Both global and rule annotations can be expressed in the same program; in case of overlap on a particular rule/setting, priority is given to the rule ones.
 
 #Core Team
 * [Francesco Calimeri](https://www.mat.unical.it/calimeri) 
