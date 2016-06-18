@@ -60,14 +60,14 @@ To obtain the ground program produced in textual format just type:
 
 * `--align-dictionaries ` enable the dictionaries alignment mechanism.
 
-* `--ordering`  set the body ordering strategy:
-  *  0=BASE ORDERING,
-  *  1=DLV COMBINED CRITERION,
-  *  2=COMBINED+ CRITERION (Default),
-  *  3=FUNCTIONAL TERMS CRITERION,
-  *  4=INDEXING CRITERION,
-  *  5=BACKJUMPING CRITERION,
-  *  6=COMBINATION OF 4 and 5 CRITERIA.
+* `--ordering`  set the body ordering criterion:
+  *  0 = A basic ordering strategy that applies minor changes to the original ordering just to ensure a correct evaluation; 
+  *  1 = _DLV Combined Criterion_, the ordering criterion applied in [DLV](http://www.dlvsystem.com/) (See http://dblp.org/rec/html/conf/lpnmr/LeonePS01);
+  *  2 = _Combined+ Criterion_ (Default), a criterion that enhances the _Combined_ one by considering comparisons;
+  *  3 = _Functional Terms Criterion_, a criterion that pushes literals with functional terms down in the body;
+  *  4 = _Indexing Criterion_, a strategy that tries to improve the quality of available indices;
+  *  5 = _Backjumping Criterion_, a criterion that works in synergy with backjumping procedure employed in the rule instantiation task in order to facilitate it;
+  *  6 = A Combination of criteria 4 and 5.
 
 * `--no-isolated-filter` disable the filtering mechanism of isolated variables.
 
