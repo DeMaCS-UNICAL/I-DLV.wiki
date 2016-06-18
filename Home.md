@@ -15,7 +15,7 @@ If everything goes well you can find the executable program in the _build/releas
 
 # Usage
 
-You can use _I-DLV_ easily interoperates with the state-of-the-art solvers [wasp](https://github.com/alviano/wasp) and [clasp](http://potassco.sourceforge.net/).
+_I-DLV_ easily interoperates with the state-of-the-art solvers [wasp](https://github.com/alviano/wasp) and [clasp](http://potassco.sourceforge.net/).
 
 Then if wasp or clasp has been downloaded just type:
 
@@ -34,9 +34,47 @@ If you want to examine the ground program in textual format instead the numerica
 # Options
 
 ### Output options 
+* `--silent` suppress the startup banner and blank lines.
 
+* `--no-facts` suppress the printing of EDB.
+
+* `--output-format` set the output format: 0=Numeric, 1=Textual.
+
+* `--filter` filter the specified predicates with the specified arity. Example: --filter=p1/2,p2/3.
+
+* `--print-rewriting` print the rewritten program.
+
+* `--query` print the results of the input query.
 
 ### Grounding options 
+
+* `--hash-type ` set the hash type of objects. Possible values: STL_HASH=0, BOOST_HASH=1, JAVA_HASH=2, MUR_HASH=3, PERL_DJ=4, PERL_B=5.
+
+* `--index-type ` set the index table of object. Possible values: DEFAULT=0, MAP=1, MULTIMAP=2, HASHSET=3, DOUBLEMAP=4.
+
+* `--pred-index-type` set the index type for the given predicates. Example: --pred-index-type=p=1,a=2.
+
+* `--check-edb-duplication` if present, remove duplicate EDB.
+
+* `--rewriting` set the rewriting strategy to adopt for choice rules: 0: Native Rewriting (Default); 1: By means of disjunction.
+
+* `--rewrite-arith-terms `enable the rewriting of arithmetic terms into assignment built-in atoms.
+
+* `--align-dictionaries ` enable the dictionaries alignment mechanism.
+
+* `--ordering`  set the body ordering strategy:
+  *  0=BASE ORDERING,
+  *  1=DLV COMBINED CRITERION,
+  *  2=COMBINED+ CRITERION (Default),
+  *  3=FUNCTIONAL TERMS CRITERION,
+  *  4=INDEXING CRITERION,
+  *  5=BACKJUMPING CRITERION,
+  *  6=COMBINATION OF 4 and 5 CRITERIA.
+
+* `--no-isolated-filter` disable the filtering mechanism of isolated variables.
+
+* `--no-projection` disable the projection rewriting of irrelevant variables.
+
 
 
 ### General options
