@@ -42,7 +42,7 @@ To obtain the ground program produced in textual format just type:
 
 * `--output-format` set the output format: 0=Numeric, 1=Textual.
 
-* `--t` print in the textual mode.
+* `--t` print in textual mode.
 
 * `--filter` filter the specified predicates with the specified arity. Example: --filter=p1/2,p2/3.
 
