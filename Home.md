@@ -1,6 +1,6 @@
 # Home
 
-_I-DLV_ is an ASP instantiator that native supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ instantiation strategy is based on semi-naive database techniques proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large.
+_I-DLV_ is an ASP instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ instantiation strategy is based on semi-naive database techniques proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large.
 
 
 
@@ -98,8 +98,7 @@ To obtain the ground program produced in textual format just type:
 _I-DLV_ introduces a new special feature for facilitating system customization and tuning: **annotations** of ASP
 code. _I-DLV_ annotations allow to give explicit directions on the internal grounding process, at a more fine-grained level with respect to the command-line options: they "annotate"  the ASP code in a Java-like fashion while embedded in comments, so that the resulting programs can still be given as input to other ASP systems, without any modification. 
 
-Syntactically, all annotation start with the prefix  "%@" and end with a dot ("."). The current _I-DLV_ release supports
-annotations for customizing two of the major aspects of the grounding process, body ordering and indexing; additional options are being developed.
+Syntactically, all annotation start with the prefix  "%@" and end with a dot ("."). The current _I-DLV_ release supports annotations for customizing two of the major aspects of the grounding process, body ordering and indexing; additional options are being developed.
 
 A specific body ordering strategy can be explicitly requested for any rule, simply preceding it with the line:
 
