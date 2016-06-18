@@ -33,9 +33,6 @@ If you want to examine the ground program in textual format instead the numerica
 
 # Options
 
-###Input options 
-
-
 ### Output options 
 
 
