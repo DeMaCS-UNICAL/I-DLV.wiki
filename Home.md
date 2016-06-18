@@ -93,7 +93,7 @@ To obtain the ground program produced in textual format just type:
 
 * `--stdin`  read input from standard input.
 
-# Inline Customization: Annotations.
+# Inline Customization: Annotations
 
 _I-DLV_ introduces a new special feature for facilitating system customization and tuning: **annotations** of ASP
 code. _I-DLV_ annotations allow to give explicit directions on the internal grounding process, at a more fine-grained level with respect to the command-line options: they "annotate"  the ASP code in a Java-like fashion while embedded in comments, so that the resulting programs can still be given as input to other ASP systems, without any modification. 
