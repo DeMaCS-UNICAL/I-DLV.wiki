@@ -1,4 +1,4 @@
-1. [Installation](#installation)
-2. [Options](#options)
+1. [Usage](#usage)
+2. [Command-line Options](#command-line-Options)
 3. [Inline Customization: Annotations](##inline-customization-annotations)
 4. [Core Team](#core-team)
