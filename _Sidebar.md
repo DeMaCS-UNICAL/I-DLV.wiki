@@ -1,3 +1,3 @@
-1. [Installation](#Installation)
+1. [Installation](#installation)
 2. Options
 3. Annotations
