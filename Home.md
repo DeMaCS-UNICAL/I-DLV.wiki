@@ -7,7 +7,7 @@ _I-DLV_ is an ASP instantiator that native support the [ASP-Core-2](https://www.
 # Installation
 You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases) or you can compile it.
 
-In order to compile _I-DLV_ [boost-1.55](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html) and g++-4.8 (or more recent) are required.
+In order to compile _I-DLV_ [boost-1.55](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html) and g++-4.9 (or more recent) are required.
 
 If all libraries have been installed just type:
 
