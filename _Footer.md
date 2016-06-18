@@ -1,1 +1,1 @@
-For further information, contact idlv@mat.unical.it.
+For further information, contact i-dlv@googlegroups.com.
