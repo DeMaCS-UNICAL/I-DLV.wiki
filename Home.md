@@ -16,5 +16,3 @@ _I-DLV_ is an ASP instantiator that native support the [ASP-Core-2](https://www.
 * Davide Fuscà
 * Simona Perri
 * Jessica Zangari
-
-For further information, contact idlv@mat.unical.it.
