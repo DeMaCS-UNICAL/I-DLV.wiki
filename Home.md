@@ -21,7 +21,7 @@ _I-DLV_ can interoperates with the state-of-the-art solvers [_wasp_](https://git
 
 In order to obtain the ground program in textual format, just type:
  
-    ./idlv --silent --t [filename [filename [...]]]
+    ./idlv --t [filename [filename [...]]]
 
 
 # Command-line Options
