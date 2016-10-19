@@ -8,8 +8,7 @@ You can download the latest stable release of _I-DLV_ in the [release section of
 # Installation
 You can download the souce code of _I-DLV_ [here](https://github.com/DeMaCS-UNICAL/I-DLV.git).
 
-On Linux O.S., in order to build _I-DLV_ are required g++-4.9 (or more recent) and the [Boost Libraries](http://www.boost.org/users/history/version_1_61_0.html).
-
+On Linux O.S., in order to build _I-DLV_ are required g++-4.9 (or more recent).
 By typing:
 
         make
