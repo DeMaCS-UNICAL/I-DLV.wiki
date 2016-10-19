@@ -6,9 +6,9 @@ _I-DLV_ is intended as the new intelligent grounder of the logic-based Artificia
 You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
 # Installation
-You can download the souce code of _I-DLV_.
+You can download the souce code of _I-DLV_ [here](https://github.com/DeMaCS-UNICAL/I-DLV.git).
 
-On Linux, in order to build _I-DLV_ are required g++-4.9 (or more recent) and the [Boost Libraries](http://www.boost.org/users/history/version_1_61_0.html).
+On Linux O.S., in order to build _I-DLV_ are required g++-4.9 (or more recent) and the [Boost Libraries](http://www.boost.org/users/history/version_1_61_0.html).
 
 By typing:
 
@@ -20,11 +20,11 @@ an _I-DLV_ executable file will be generated in the _build/release_ folder.
 
 _I-DLV_ can interoperates with the state-of-the-art solvers [_wasp_](https://github.com/alviano/wasp) and [_clasp_](https://sourceforge.net/projects/potassco/files/clasp/). Indeed, by default _I-DLV_ output is produced in a numeric format compliant with the mentioned solvers. 
 
-In order to interoperate with a solver just type:
+In order to interoperate with a solver type:
  
     ./idlv [filename [filename [...]]] | ./solver_executable
 
-In order to obtain the ground program in textual format, just type:
+In order to obtain the ground program in textual format type:
  
     ./idlv --t [filename [filename [...]]]
 
