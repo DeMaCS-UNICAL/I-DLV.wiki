@@ -2,10 +2,11 @@
 
 _I-DLV_ is intended as the new intelligent grounder of the logic-based Artificial Intelligence system [DLV](http://www.dlvsystem.com): it is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ core instantiation mechanism is based on semi-naive database techniques that proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large. _I-DLV_ is also a full-fledged deductive database system, supporting query answering powered by the Magic Sets technique.
 
-
+# Download
+You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
 # Installation
-You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases) or you can build it.
+You can download the souce code of _I-DLV_.
 
 On Linux, in order to build _I-DLV_ are required g++-4.9 (or more recent) and the [Boost Libraries](http://www.boost.org/users/history/version_1_61_0.html).
 
@@ -18,6 +19,10 @@ an _I-DLV_ executable file will be generated in the _build/release_ folder.
 # Usage
 
 _I-DLV_ can interoperates with the state-of-the-art solvers [_wasp_](https://github.com/alviano/wasp) and [_clasp_](https://sourceforge.net/projects/potassco/files/clasp/). Indeed, by default _I-DLV_ output is produced in a numeric format compliant with the mentioned solvers. 
+
+In order to interoperate with a solver just type:
+ 
+    ./idlv [filename [filename [...]]] | ./solver_executable
 
 In order to obtain the ground program in textual format, just type:
  
