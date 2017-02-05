@@ -5,7 +5,7 @@ knowledge. To comply with this purpose, its input language, still supporting [AS
 You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
 # Installation
-The source code of an _I-DLV_ version supporting external computations is avaliable [here](https://github.com/DeMaCS-UNICAL/I-DLV.git).
+The source code of an _I-DLV_ version supporting external computations is avaliable [here](https://github.com/DeMaCS-UNICAL/I-DLV/tree/external).
 
 On Linux O.S. in order to build _I-DLV_ are required:
   1. g++-4.9 (or more recent);
