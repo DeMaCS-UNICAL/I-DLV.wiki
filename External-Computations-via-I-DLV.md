@@ -8,9 +8,9 @@ You can download the latest stable release of _I-DLV_ in the [release section of
 The source code of an _I-DLV_ version supporting external computations is avaliable [here](https://github.com/DeMaCS-UNICAL/I-DLV.git).
 
 On Linux O.S. in order to build _I-DLV_ are required:
-1. g++-4.9 (or more recent);
-2. the libraries unixodbc, libodbc1, librdf0-dev;
-3. the library python3.4-dev (or more recent).
+  1. g++-4.9 (or more recent);
+  2. the libraries unixodbc, libodbc1, librdf0-dev;
+  3. the library python3.4-dev (or more recent).
 
 By typing:
 
@@ -51,7 +51,7 @@ Note that each instance of an external predicate must appear with the same numbe
 
 Each value returned by the Python function defining an external predicate can be of one of these [types](https://docs.python.org/3/library/stdtypes.html): _numeric_, _boolean_ or _string_. These values are internally mapped to ground values accordingly to the following default policy: a integer returned value is mapped to a corresponding _numeric constant_; all other values are either associate to a _symbolic constant_, if the form is compatible according to the ASP-Core-2 syntax, otherwise are associated to a _string constant_ in case of failure.
 
-However, _I-DLV_ allows the user to customize the mapping policy of a particular external predicate by means of a global _annotation_ of the form
+However, _I-DLV_ allows the user to customize the mapping policy of a particular external predicate by means of a global [annotation](https://github.com/DeMaCS-UNICAL/I-DLV/wiki#inline-customization-annotations) of the form
 
         @global_external_predicate_conversion(@predicate=&p,@type=@T_1, ..., @T_N)
 
