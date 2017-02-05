@@ -109,6 +109,12 @@ Then, the unique answer sets of the program would be, instead:
 
 # Internal Directives
 
+[under construction]
+
 ## SQL Directives
 
+[under construction]
+
 ## SPARQL Directives
+
+[under construction]
