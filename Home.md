@@ -18,7 +18,7 @@ an _I-DLV_ executable file will be generated in the _build/release_ folder.
 
 # Usage
 
-_I-DLV_ can interoperates with the state-of-the-art solvers [_wasp_](https://github.com/alviano/wasp) and [_clasp_](https://sourceforge.net/projects/potassco/files/clasp/). Indeed, by default _I-DLV_ output is produced in a numeric format compliant with the mentioned solvers. 
+_I-DLV_ can interoperate with the state-of-the-art solvers [_wasp_](https://github.com/alviano/wasp) and [_clasp_](https://sourceforge.net/projects/potassco/files/clasp/). Indeed, by default _I-DLV_ output is produced in a numeric format compliant with the mentioned solvers. 
 
 In order to interoperate with a solver type:
  
