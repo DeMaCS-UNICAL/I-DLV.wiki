@@ -119,17 +119,17 @@ The #import command reads tuples from a specified table of a relational database
 
 The #import command is of the form:
 
-#import (databasename,"username","password","query", predname[, typeConv]).
+    #import (databasename,"username","password","query", predname[, typeConv]).
 
 where:
 
-    1. _databasename_ is the name of the ODBC DSN (Data Source Name);
-    2. _username_ defines the name of the user who connects to the database (the string must be enclosed by " ");
-    3. _password_ defines the password of that user (the string must be enclosed by " ");
-    4. _query_ is an SQL statement that constructs the table that will be imported (and must be quoted by " ");
-    5. _predname_ defines the name of the predicate that will be used;
+  1. _databasename_ is the name of the ODBC DSN (Data Source Name);
+  2. _username_ defines the name of the user who connects to the database (the string must be enclosed by " ");
+  3. _password_ defines the password of that user (the string must be enclosed by " ");
+  4. _query_ is an SQL statement that constructs the table that will be imported (and must be quoted by " ");
+  5. _predname_ defines the name of the predicate that will be used;
 
-    typeConv is optional and specifies the conversion for mapping DBMS data types to DLV data type; it provides a conversion for each column imported by the database. 
+typeConv is optional and specifies the conversion for mapping DBMS data types to DLV data type; it provides a conversion for each column imported by the database. 
 
 The typeConv parameter is a string with the following syntax:type: Conv [, Conv], where "type:" is a string constant and Conv is one of several conversion types:
 
