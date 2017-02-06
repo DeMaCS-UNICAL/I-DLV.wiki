@@ -111,11 +111,11 @@ Then, the unique answer sets of the program would be, instead:
 
 ## SQL Directives
 
-We extend I-DLV with an ODBC interface by adding two new directives to import and export relations (predicates) from/to a DBMS. These commands take a number of arguments providing the information needed for DBMS authentication, the relational predicate to import/export from/to the DBMS, and the name of the table in the DBMS.
+We extend _I-DLV_ with an ODBC interface by adding two new directives to import and export relations (predicates) from/to a DBMS. These commands take a number of arguments providing the information needed for DBMS authentication, the relational predicate to import/export from/to the DBMS, and the name of the table in the DBMS.
 
 ## Import SQL Directive
 
-The #import command reads tuples from a specified table of a relational database and stores them as facts (EDB program) with a predicate name _p_ provided by the user. The name of the imported atoms is set to _p_, and defines a part of the EDB program. Further EDB predicates can be added by providing input via text files. Since I-DLV supports only integer and constant data types, the #import commands takes a parameter which specifies a type conversion for every column of the table.
+The #import command reads tuples from a specified table of a relational database and stores them as facts (EDB program) with a predicate name _p_ provided by the user. The name of the imported atoms is set to _p_, and defines a part of the EDB program. Further EDB predicates can be added by providing input via text files. Since _I-DLV_ supports only integer and constant data types, the #import commands takes a parameter which specifies a type conversion for every column of the table.
 
 The #import command is of the form:
 
@@ -129,7 +129,7 @@ where:
   4. _query_ is an SQL statement that constructs the table that will be imported (and must be quoted by " ");
   5. _predname_ defines the name of the predicate that will be used;
 
-typeConv is optional and specifies the conversion for mapping DBMS data types to DLV data type; it provides a conversion for each column imported by the database. 
+typeConv is optional and specifies the conversion for mapping DBMS data types to _I-DLV_ data type; it provides a conversion for each column imported by the database. 
 
 The typeConv parameter is a string with the following syntax:type: Conv [, Conv], where "type:" is a string constant and Conv is one of several conversion types:
 
@@ -142,6 +142,8 @@ The typeConv parameter is a string with the following syntax:type: Conv [, Conv]
    * Q_CONST: the column is converted to a string with quotes. 
 
 The number of the entries in the conversion list has to match the number of columns in the selected table. Strings converted as CONST should be valid I-DLV constants (e.g. they must not contain spaces). 
+
+## Export SQL Directives
 
 [under construction]
 
