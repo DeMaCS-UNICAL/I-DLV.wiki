@@ -1,4 +1,4 @@
-1. [Usage](#usage)
-2. [Command-line Options](#command-line-options)
-3. [Inline Customization: Annotations](#inline-customization-annotations)
-4. [Core Team](#core-team)
+1. [Download](#download)
+2. [Installation](#installation)
+3. [Python External Atoms](#python-external-atoms)
+4. [Internal Directives](#internal-directives)
