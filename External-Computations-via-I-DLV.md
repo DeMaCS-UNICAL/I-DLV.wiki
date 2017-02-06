@@ -63,11 +63,13 @@ that specifies the sequence of conversion types for an external predicate **&p**
 
 A conversion type can be: 
 
-  1. _@U_INT_, the output value is converted to an unsigned integer; 
-  2. _@UT_INT_, the output value is truncated to an unsigned integer; 
-  3. _@UR_INT_, the output value is rounded to an unsigned integer; 
-  4. _@CONST_, the output value is converted to a string without quotes; 
-  5. _@Q_CONST_, the output value is converted to a string with quotes. 
+  * _@U_INT_, the output value is converted to an unsigned integer; 
+  * _@UT_INT_, the output value is truncated to an unsigned integer; 
+  * _@UR_INT_, the output value is rounded to an unsigned integer;
+  * _@T_INT_, the output value is truncated to an integer; 
+  * _@R_INT_, the output value is rounded to an integer; 
+  * _@CONST_, the output value is converted to a string without quotes; 
+  * _@Q_CONST_, the output value is converted to a string with quotes. 
 
 In cases 1, 2, 3 the value is mapped to a _numeric term_, in case 4 to a _symbolic constant_, while in case _5_ to a _string constant_.
 
@@ -107,9 +109,39 @@ Then, the unique answer sets of the program would be, instead:
 
 # Internal Directives
 
-[under construction]
-
 ## SQL Directives
+
+We extend I-DLV with an ODBC interface by adding two new directives to import and export relations (predicates) from/to a DBMS. These commands take a number of arguments providing the information needed for DBMS authentication, the relational predicate to import/export from/to the DBMS, and the name of the table in the DBMS.
+
+## Import SQL Directive
+
+The #import command reads tuples from a specified table of a relational database and stores them as facts (EDB program) with a predicate name _p_ provided by the user. The name of the imported atoms is set to _p_, and defines a part of the EDB program. Further EDB predicates can be added by providing input via text files. Since I-DLV supports only integer and constant data types, the #import commands takes a parameter which specifies a type conversion for every column of the table.
+
+The #import command is of the form:
+
+#import (databasename,"username","password","query", predname[, typeConv]).
+
+where:
+
+    1. _databasename_ is the name of the ODBC DSN (Data Source Name);
+    2. _username_ defines the name of the user who connects to the database (the string must be enclosed by " ");
+    3. _password_ defines the password of that user (the string must be enclosed by " ");
+    4. _query_ is an SQL statement that constructs the table that will be imported (and must be quoted by " ");
+    5. _predname_ defines the name of the predicate that will be used;
+
+    typeConv is optional and specifies the conversion for mapping DBMS data types to DLV data type; it provides a conversion for each column imported by the database. 
+
+The typeConv parameter is a string with the following syntax:type: Conv [, Conv], where "type:" is a string constant and Conv is one of several conversion types:
+
+   * U_INT: the column is converted to an unsigned integer;
+   * UT_INT: the column is truncated to an unsigned integer;
+   * UR_INT: the column is rounded to an unsigned integer;
+   * T_INT: the column is truncated to an integer;
+   * R_INT: the column is rounded to an integer;
+   * CONST: the column is converted to a string without quotes;
+   * Q_CONST: the column is converted to a string with quotes. 
+
+The number of the entries in the conversion list has to match the number of columns in the selected table. Strings converted as CONST should be valid I-DLV constants (e.g. they must not contain spaces). 
 
 [under construction]
 
