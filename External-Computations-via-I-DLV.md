@@ -35,17 +35,21 @@ where:
   3. **u_0, ..., u_m** are _output terms_  
   4. a semicolon symbol (";") separates input from output terms.
 
+Note that each instance of an external predicate must appear with the same number of input and output terms throughout the program.
+
 Currently, _I-DLV_ supports as output and input terms either _constants_ or a _variables_ (the support for _functional terms_ is under development).
 
 An external literal is either **not e** or **e**, where **e** is an external atom, and the symbol **not** represents default negation. An external literal be either true or false, hence, they are completely evaluated by _I-DLV_ and never appear in the produced instantiation. 
 
-Intuitively, output terms are computed on the basis of the input ones, according to a semantics which is externally defined.
-
-Currently, _I-DLV_ supports such definition via Python scripts. 
+Intuitively, output terms are computed on the basis of the input ones, according to a semantics which is externally defined via Python scripts. 
 
 In particular, for each external predicate **&p** featuring **n/m** input and output terms, respectively, the user must define a Python function whose name is **p**, and featuring **n/m** input and output parameters, respectively. The function has to be compliant with [Python version 3](https://docs.python.org/3).
 
-Note that each instance of an external predicate must appear with the same number of input and output terms throughout the program.
+External atoms can be both **functional** and **relational**, i.e., they can return a single tuple or a set of tuples, as output.
+
+An external atom is said **functional** if the associated Python function returns a single value for each combination of the input values. In general, a functional external atom with _m>0_ output terms must return a [sequence](https://docs.Python.org/3/library/stdtypes.html#sequence-types-list-tuple-range) containing _m_ values. If _m=1_, the output can be either a sequence containing a single value, or just a value; if _m=0_, the associated Python function must be boolean.
+
+A **relational** external atom with _m>0_ is defined by a Python function that returns a sequence of _m-sequences_, where each inner sequence is composed by _m_ values.
 
 ## Output Terms Mapping Policy
 
@@ -66,12 +70,6 @@ A conversion type can be:
   5. _@Q_CONST_, the output value is converted to a string with quotes. 
 
 In cases 1, 2, 3 the value is mapped to a _numeric term_, in case 4 to a _symbolic constant_, while in case _5_ to a _string constant_.
-
-External atoms can be both **functional** and **relational**, i.e., they can return a single tuple or a set of tuples, as output.
-
-An external atom is said **functional** if the associated Python function returns a single value for each combination of the input values. In general, a functional external atom with _m>0_ output terms must return a [sequence](https://docs.Python.org/3/library/stdtypes.html#sequence-types-list-tuple-range) containing _m_ values. If _m=1_, the output can be either a sequence containing a single value, or just a value; if _m=0_, the associated Python function must be boolean.
-
-A **relational** external atom with _m>0_ is defined by a Python function that returns a sequence of _m-sequences_, where each inner sequence is composed by _m_ values.
 
 ## Example
 As an example, let us consider the following program, that makes use of an external predicate with two input and one output terms:
