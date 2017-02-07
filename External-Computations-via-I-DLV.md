@@ -128,11 +128,11 @@ We extend _I-DLV_ with an ODBC interface by adding two new directives to import 
 
 ## Import SQL Directive
 
-The #import command reads tuples from a specified table of a relational database and stores them as facts (EDB program) with a predicate name _p_ provided by the user. The name of the imported atoms is set to _p_, and defines a part of the EDB program. Further EDB predicates can be added by providing input via text files. Since _I-DLV_ supports only integer and constant data types, the #import commands takes a parameter which specifies a type conversion for every column of the table.
+The #import_sql directive reads tuples from a specified table of a relational database and stores them as facts (EDB program) with a predicate name _p_ provided by the user. The name of the imported atoms is set to _p_, and defines a part of the EDB program. Further EDB predicates can be added by providing input via text files. Since _I-DLV_ supports only integer and constant data types, the #import commands takes a parameter which specifies a type conversion for every column of the table.
 
-The #import command is of the form:
+The #import_sql command is of the form:
 
-    #import (databasename,"username","password","query", predname[, typeConv]).
+    #import_sql (databasename,"username","password","query", predname[, typeConv]).
 
 where:
 
@@ -158,7 +158,22 @@ The number of the entries in the conversion list has to match the number of colu
 
 ## Export SQL Directives
 
-[under construction]
+The #export_sql directive allows exporting the facts of a predicate in a DB. The #export_sql command comes in two variants. The first is of the form:
+
+    #export_sql(databasename, "username", "password", predname, predarity, tablename).
+
+The second variant adds another parameter, "REPLACE where SQL-Condition", which replaces the tuples in the table tablename for which SQL-Condition holds. It allows adding tuples to the table without creating conflicts whenever such tuples would violate some integrity constraint of the database (e.g. duplicate values for a key attribute).
+
+    #export(databasename,"username","password", predname, predarity, tablename,"REPLACE where SQL-Condition").
+
+where
+
+  1. _databasename_ is the name of the database server;
+  2. _username_ is the name of the user who connects to the database (the string must be enclosed by " ");
+  3. _password_ provides the password of that user (the string must be enclosed by " ");
+  4. _predname_ and predarity defines the predicate that will be exported;
+  5. _tablename_ defines the name of the table;
+  6. "REPLACE where SQL-Condition" contains the key words REPLACE and where followed by an SQL-Condition which indicates the tuples which shall be deleted from the relational table before the export takes place. 
 
 ## SPARQL Directives
 
