@@ -56,7 +56,7 @@ An external atom is said **functional** if the associated Python function return
 
 A **relational** external atom with _m>0_ is defined by a Python function that returns a sequence of _m-sequences_, where each inner sequence is composed by _m_ values.
 
-Notably, the functions defining the semantics of external atoms appearing in an input program can be defined in a unique python file or multiple ones, and the python files can be given to _I-DLV_ without any particular option. 
+Notably, the functions defining the semantics of external atoms appearing in an input program can be defined in a unique python file or multiple ones, and the python files can be given to _I-DLV_ without no particular command-line option. 
 
 ## Output Terms Mapping Policy
 
