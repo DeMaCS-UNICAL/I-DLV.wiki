@@ -1,11 +1,8 @@
 I-DLV is intended as a tool to ease the interoperability of ASP with external sources of
 knowledge. To comply with this purpose, its input language, still supporting [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.01c.pdf), has also been enriched with explicit constructs for demanding computations to external components.
 
-# Download
-You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
-
 # Installation
-The source code of an _I-DLV_ version supporting external computations is avaliable [here](https://github.com/DeMaCS-UNICAL/I-DLV/tree/external).
+In order to obtain a version of _I-DLV_ with Python3 support it is needed to build its source code, avaliable [here](https://github.com/DeMaCS-UNICAL/I-DLV/tree/external).
 
 On Linux O.S. in order to build _I-DLV_ are required:
   1. g++-4.9 (or more recent);
@@ -17,6 +14,14 @@ By typing:
         make external
 
 an _I-DLV_ executable file will be generated in the _build/external_ folder.
+
+By default, it is built a version allowing the usage of both Python external atoms and SQL/SPARQL directives. 
+
+However, by editing the makefile it can be specified the features to include. 
+
+To this purpose, are defined the variables **WITH-PYTHON**, **WITH-SPARQL**, **WITH-SQL**, that by default are set to 1. 
+
+Changing their values to 0 disable the support, respectively for, python external atoms, SQL directives, SPARQL directives.
 
 # Python External Atoms
 
