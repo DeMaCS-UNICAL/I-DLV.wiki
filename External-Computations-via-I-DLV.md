@@ -78,6 +78,8 @@ A conversion type can be:
 
 In cases 1, 2, 3 the value is mapped to a _numeric term_, in case 4 to a _symbolic constant_, while in case _5_ to a _string constant_.
 
+Notably, the functions defining the semantics of external atoms appearing in an input program can be defined in a unique python file or multiple ones, and the python files can be given to _I-DLV_ without any particular option. 
+
 ## Example
 As an example, let us consider the following program, that makes use of an external predicate with two input and one output terms:
 
