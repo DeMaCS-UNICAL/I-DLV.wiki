@@ -98,7 +98,13 @@ When grounding the program _I-DLV_ will invoke the python function _sum_ for eac
     compute_sum(2,3,5) :- sum(2,3;5), number(2), number(3).
     compute_sum(3,3,6) :- sum(3,3;6), number(3), number(3).
 
-By applying the simplification process, since the program is a stratified and non-disjunctive, _I-DLV_ will determine its unique answer set:
+By applying the simplification process, since the program is a stratified and non-disjunctive, _I-DLV_ will determine its unique answer set.
+
+Hence, supposing that the ASP program is contained in a file called "file.asp", while the python function _sum_ is defined in file called "python_file.py" by invoking:
+
+    ./idlv file.asp python_file.py 
+
+It will be obtained as output from _I-DLV_:
 
     compute_sum(1,1,2). compute_sum(1,2,3). compute_sum(1,3,4).
     compute_sum(2,2,4). compute_sum(2,3,5). compute_sum(3,3,6).
