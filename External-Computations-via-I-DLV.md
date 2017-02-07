@@ -56,6 +56,8 @@ An external atom is said **functional** if the associated Python function return
 
 A **relational** external atom with _m>0_ is defined by a Python function that returns a sequence of _m-sequences_, where each inner sequence is composed by _m_ values.
 
+Notably, the functions defining the semantics of external atoms appearing in an input program can be defined in a unique python file or multiple ones, and the python files can be given to _I-DLV_ without any particular option. 
+
 ## Output Terms Mapping Policy
 
 Each value returned by the Python function defining an external predicate can be of one of these [types](https://docs.python.org/3/library/stdtypes.html): _numeric_, _boolean_ or _string_. These values are internally mapped to ground values accordingly to the following default policy: a integer returned value is mapped to a corresponding _numeric constant_; all other values are either associate to a _symbolic constant_, if the form is compatible according to the ASP-Core-2 syntax, otherwise are associated to a _string constant_ in case of failure.
@@ -77,8 +79,6 @@ A conversion type can be:
   * _@Q_CONST_, the output value is converted to a string with quotes. 
 
 In cases 1, 2, 3 the value is mapped to a _numeric term_, in case 4 to a _symbolic constant_, while in case _5_ to a _string constant_.
-
-Notably, the functions defining the semantics of external atoms appearing in an input program can be defined in a unique python file or multiple ones, and the python files can be given to _I-DLV_ without any particular option. 
 
 ## Example
 As an example, let us consider the following program, that makes use of an external predicate with two input and one output terms:
