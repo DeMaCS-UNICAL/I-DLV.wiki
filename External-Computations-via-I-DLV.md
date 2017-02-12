@@ -203,7 +203,7 @@ It is worth to point out that for the local import directive, _rdf_file_ can be 
 The remote import instead in intended to query a remote endpoint and hence building the graph is up to the remote server. 
 Moreover, this directive is implemented through a rewriting strategy that adopts external atoms and, thus python functions, to perform the query. More in details, for each remote SPARQL import directive, an auxiliary rule of the following form is added to the input program:
 
-    predname(X_0; ...;X_N) :- &sparqlEndPoint(“endpnt_url”; “query”;X_0; ...;X_N).
+    predname(X_0, ...,X_N) :- &sparqlEndPoint(“endpnt_url”,“query”;X_0, ...,X_N).
 
 The head atom has predname as name, and contains a number of variables that corresponds to predarity, while the body contains an external atom &sparqlEndPoint in charge of performing the remote query. 
 
