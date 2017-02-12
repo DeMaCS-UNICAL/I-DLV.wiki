@@ -164,7 +164,7 @@ The #export_sql directive allows exporting the facts of a predicate in a DB. The
 
 The second variant adds another parameter, "REPLACE where SQL-Condition", which replaces the tuples in the table tablename for which SQL-Condition holds. It allows adding tuples to the table without creating conflicts whenever such tuples would violate some integrity constraint of the database (e.g. duplicate values for a key attribute).
 
-    #export(databasename,"username","password", predname, predarity, tablename,"REPLACE where SQL-Condition").
+    #export_sql(databasename,"username","password", predname, predarity, tablename,"REPLACE where SQL-Condition").
 
 where
 
