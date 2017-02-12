@@ -190,14 +190,14 @@ While, the _#import_remote_sparql_ command is of the form:
 
 where:
 
-  1. _ rdf_file _ is the path of the RDF file (the string must be enclosed by “ ”);
+  1. _rdf_file_ is the path of the RDF file (the string must be enclosed by “ ”);
   2. _ endpoint_url_ is the path of the RDF file (the string must be enclosed by “ ”);
   3. _query_ is an SPARQL statement (and must be quoted by " ");
   4. _predname_ and _predarity_ define, respectively, the name and the arity of the predicate that will be used;
 
 typeConv is optional and specifies the conversion for mapping RDF data types to _I-DLV_ data type. 
 The conversion policy is the same of the _#import_sql_ directive.
-It is worth to point out that for the local import directive, _ rdf_file _ can be either a local or remote URL pointing to an RDF: in this latter case, the file is downloaded and treated as a local RDF file. In this case the import is handled by a C++ module that builds the graph model in memory before performing the query. 
+It is worth to point out that for the local import directive, _rdf_file_ can be either a local or remote URL pointing to an RDF: in this latter case, the file is downloaded and treated as a local RDF file. In this case the import is handled by a C++ module that builds the graph model in memory before performing the query. 
 The remote import instead in intended to query a remote endpoint and hence building the graph is up to the remote server. Moreover, this directive is implemented through a rewriting strategy that adopts external atoms and, thus python functions, to perform the query. More in details, for each remote SPARQL import directive, an auxiliary rule of the following form is added to the input program:
 
     predname(X_0; ...;X_N) :- &sparqlEndPoint(“endpnt_url”; “query”;X_0; ...;X_N).
