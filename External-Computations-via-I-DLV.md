@@ -128,9 +128,9 @@ We extend _I-DLV_ with an ODBC interface by adding two new directives to import 
 
 ## Import SQL Directive
 
-The #import_sql directive reads tuples from a specified table of a relational database and stores them as facts (EDB program) with a predicate name _p_ provided by the user. The name of the imported atoms is set to _p_, and defines a part of the EDB program. Further EDB predicates can be added by providing input via text files. Since _I-DLV_ supports only integer and constant data types, the #import commands takes a parameter which specifies a type conversion for every column of the table.
+The _#import_sql_ directive reads tuples from a specified table of a relational database and stores them as facts (EDB) with a predicate name _p_ provided by the user. The name of the imported atoms is set to _p_, and defines a part of the EDB program. Further EDB predicates can be added by providing input via text files. Since _I-DLV_ supports only integer and constant data types, the _#import_sql_ commands takes a parameter which specifies a type conversion for every column of the table.
 
-The #import_sql command is of the form:
+The _#import_sql_ command is of the form:
 
     #import_sql (databasename,"username","password","query", predname[, typeConv]).
 
@@ -154,7 +154,7 @@ The typeConv parameter is a string with the following syntax:type: Conv [, Conv]
    * CONST: the column is converted to a string without quotes;
    * Q_CONST: the column is converted to a string with quotes. 
 
-The number of the entries in the conversion list has to match the number of columns in the selected table. Strings converted as CONST should be valid I-DLV constants (e.g. they must not contain spaces). 
+The number of the entries in the conversion list has to match the number of columns in the selected table. Strings converted as CONST should be valid ASP-Core-2 symbolic constants. 
 
 ## Export SQL Directives
 
@@ -176,5 +176,33 @@ where
   6. "REPLACE where SQL-Condition" contains the key words REPLACE and where followed by an SQL-Condition which indicates the tuples which shall be deleted from the relational table before the export takes place. 
 
 ## SPARQL Directives
+_I-DLV_ supports two type different of directives.
+The _#import_local_sparql_ directive can be adopted to import data from a local RDF file, while the _#import_remote_sparql_ directive can be adopted to import data from a remote RDF End Point, and both directives store the imported date as facts (EDB) of a predicate _p_ provided by the user. 
+The behaviour of these directives is very similar to the _#import_sql_ one. The imported ground atoms define a part of the EDB program. Further EDB predicates can be added by providing input via text files. Since _I-DLV_ supports only integer and constant data types, the directives take a parameter which specifies a type conversion for every argument of the predicate _p_.
 
-[under construction]
+The _#import_local_sparql_ command is of the form:
+
+    _#import_local_sparql_ (“rdf_file”, “quey”,predname, predarity, [, typeConv]).
+
+While, the _#import_remote_sparql_ command is of the form:
+
+    _#import_local_sparql_ (“endpoint_url”, “quey”,predname, predarity, [, typeConv]).
+
+where:
+
+  1. _ rdf_file _ is the path of the RDF file (the string must be enclosed by “ ”);
+  2. _ endpoint_url_ is the path of the RDF file (the string must be enclosed by “ ”);
+  3. _query_ is an SPARQL statement (and must be quoted by " ");
+  4. _predname_ and _predarity_ define, respectively, the name and the arity of the predicate that will be used;
+
+typeConv is optional and specifies the conversion for mapping RDF data types to _I-DLV_ data type. 
+The conversion policy is the same of the _#import_sql_ directive.
+It is worth to point out that for the local import directive, _ rdf_file _ can be either a local or remote URL pointing to an RDF: in this latter case, the file is downloaded and treated as a local RDF file. In this case the import is handled by a C++ module that builds the graph model in memory before performing the query. 
+The remote import instead in intended to query a remote endpoint and hence building the graph is up to the remote server. Moreover, this directive is implemented through a rewriting strategy that adopts external atoms and, thus python functions, to perform the query. More in details, for each remote SPARQL import directive, an auxiliary rule of the following form is added to the input program:
+
+    predname(X_0; ...;X_N) :- &sparqlEndPoint(“endpnt_url”; “query”;X_0; ...;X_N).
+
+The head atom has predname as name, and contains a number of variables that corresponds to predarity, while the body contains an external atom &sparqlEndPoint in charge of performing the remote query. 
+
+Regards the efficiency, we observed that, typically, even if the remote directive involves the invocation of external python code, it might be convenient in case of large datasets with an intrinsic complex graph model. 
+
