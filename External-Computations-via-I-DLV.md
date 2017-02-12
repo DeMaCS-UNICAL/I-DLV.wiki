@@ -182,11 +182,11 @@ The behaviour of these directives is very similar to the _#import_sql_ one. The 
 
 The _#import_local_sparql_ command is of the form:
 
-    _#import_local_sparql_ (“rdf_file”, “quey”,predname, predarity, [, typeConv]).
+    #import_local_sparql (“rdf_file”, “quey”,predname, predarity, [, typeConv]).
 
 While, the _#import_remote_sparql_ command is of the form:
 
-    _#import_local_sparql_ (“endpoint_url”, “quey”,predname, predarity, [, typeConv]).
+    #import_remote_sparql (“endpoint_url”, “quey”,predname, predarity, [, typeConv]).
 
 where:
 
