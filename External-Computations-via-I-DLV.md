@@ -31,7 +31,7 @@ _I-DLV_ supports the call to external sources of computations within ASP program
 
 An external atom is of the form:
 
-        &p (t_0 ,..., t_n ; u_0 ,..., u_n)
+        &p (t_0 ,..., t_n ; u_0 ,..., u_m)
 
 where:
 
