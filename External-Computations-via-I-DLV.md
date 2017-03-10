@@ -11,17 +11,17 @@ On Linux O.S. in order to build _I-DLV_ are required:
 
 By typing:
 
-        make external
+        make
 
-an _I-DLV_ executable file will be generated in the _build/external_ folder.
+an _I-DLV_ executable file will be generated in the _build/release_ folder.
 
-By default, it is built a version allowing the usage of both Python external atoms and SQL/SPARQL directives. 
+By default, it is built a version in which Python external atoms and SQL/SPARQL directives are not included. 
 
 However, by editing the makefile it can be specified the features to include. 
 
-To this purpose, are defined the variables **WITH-PYTHON**, **WITH-SPARQL**, **WITH-SQL**, that by default are set to 1. 
+To this purpose, are defined the variables **WITH-PYTHON**, **WITH-SPARQL**, **WITH-SQL**, that by default are set to 0. 
 
-Changing their values to 0 disable the support, respectively for, python external atoms, SQL directives, SPARQL directives.
+Changing their values to 1 enable the support, respectively for, python external atoms, SQL directives, SPARQL directives.
 
 # Python External Atoms
 
