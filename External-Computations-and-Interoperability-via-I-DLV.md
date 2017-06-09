@@ -64,7 +64,7 @@ Each value returned by the Python function defining an external predicate can be
 
 However, _I-DLV_ allows the user to customize the mapping policy of a particular external predicate by means of a [directive] statement of the form
 
-        #external_predicate_conversion(predicate=&p,type=T_1, ..., T_N)
+        #external_predicate_conversion(&p,type:T_1, ..., T_N)
 
 that specifies the sequence of conversion types for an external predicate **&p** featuring **n** output terms.
 
@@ -82,7 +82,7 @@ In cases 1, 2, 3 the value is mapped to a _numeric term_, in case 4 to a _symbol
 
 We remark that, in previous I-DLV versions, this conversion policies were allowed by means of global [annotations](https://github.com/DeMaCS-UNICAL/I-DLV/wiki#inline-customization-annotations) of the form:
 
-        %@global_external_predicate_conversion(predicate=&p,@type=@T_1, ..., @T_N)
+        %@global_external_predicate_conversion(@predicate=&p,@type=@T_1, ..., @T_N)
 
 with an identical meaning. 
 
