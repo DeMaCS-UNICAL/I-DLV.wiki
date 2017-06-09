@@ -62,23 +62,29 @@ Notably, the functions defining the semantics of external atoms appearing in an 
 
 Each value returned by the Python function defining an external predicate can be of one of these [types](https://docs.python.org/3/library/stdtypes.html): _numeric_, _boolean_ or _string_. These values are internally mapped to ground values accordingly to the following default policy: a integer returned value is mapped to a corresponding _numeric constant_; all other values are either associate to a _symbolic constant_, if the form is compatible according to the ASP-Core-2 syntax, otherwise are associated to a _string constant_ in case of failure.
 
-However, _I-DLV_ allows the user to customize the mapping policy of a particular external predicate by means of a global [annotation](https://github.com/DeMaCS-UNICAL/I-DLV/wiki#inline-customization-annotations) of the form
+However, _I-DLV_ allows the user to customize the mapping policy of a particular external predicate by means of a [directive] statement of the form
 
-        @global_external_predicate_conversion(@predicate=&p,@type=@T_1, ..., @T_N)
+        #external_predicate_conversion(predicate=&p,type=T_1, ..., T_N)
 
 that specifies the sequence of conversion types for an external predicate **&p** featuring **n** output terms.
 
 A conversion type can be: 
 
-  * _@U_INT_, the output value is converted to an unsigned integer; 
-  * _@UT_INT_, the output value is truncated to an unsigned integer; 
-  * _@UR_INT_, the output value is rounded to an unsigned integer;
-  * _@T_INT_, the output value is truncated to an integer; 
-  * _@R_INT_, the output value is rounded to an integer; 
-  * _@CONST_, the output value is converted to a string without quotes; 
-  * _@Q_CONST_, the output value is converted to a string with quotes. 
+  * _U_INT_, the output value is converted to an unsigned integer; 
+  * _UT_INT_, the output value is truncated to an unsigned integer; 
+  * _UR_INT_, the output value is rounded to an unsigned integer;
+  * _T_INT_, the output value is truncated to an integer; 
+  * _R_INT_, the output value is rounded to an integer; 
+  * _CONST_, the output value is converted to a string without quotes; 
+  * _Q_CONST_, the output value is converted to a string with quotes. 
 
-In cases 1, 2, 3 the value is mapped to a _numeric term_, in case 4 to a _symbolic constant_, while in case _5_ to a _string constant_.
+In cases 1, 2, 3 the value is mapped to a _numeric term_, in case 4 to a _symbolic constant_, while in case _5_ to a _string constant_. Such directives have a global impact: they are applied to each occurrence of the external predicate they are referring to, and can be specified at any point within an ASP program.
+
+We remark that, in previous I-DLV versions, this conversion policies were allowed by means of global [annotations](https://github.com/DeMaCS-UNICAL/I-DLV/wiki#inline-customization-annotations) of the form:
+
+        %@global_external_predicate_conversion(predicate=&p,@type=@T_1, ..., @T_N)
+
+with an identical meaning. 
 
 ## Example
 As an example, let us consider the following program, that makes use of an external predicate with two input and one output terms:
