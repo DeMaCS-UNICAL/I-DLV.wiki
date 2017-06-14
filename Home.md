@@ -113,7 +113,7 @@ As for indexing, directives on a per-atom basis can be given; the next annotatio
 Multiple preferences can be expressed via different annotations; in case of conflicts, priority is given to the first. In addition, preferences can also be specified at a "global" scope, by replacing the rule directive with the global one. 
 While a rule annotation must precede the intended rule, global annotations can appear at any line in the input program. Both global and rule annotations can be expressed in the same program; in case of overlap on a particular rule/setting, priority is given to the rule ones.
 
-#Core Team
+# Core Team
 * [Francesco Calimeri](https://www.mat.unical.it/calimeri) 
 * Davide Fuscà
 * Simona Perri
