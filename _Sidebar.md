@@ -9,4 +9,4 @@
 ***
 ### External Computations and Interoperability via IDLV
 1. [Python External Atoms](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations-and-Interoperability-via-I-DLV#python-external-atoms)
-2. [Internal Directives](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations-and-Interoperability-via-I-DLV#native-directives)
+2. [Native Directives](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations-and-Interoperability-via-I-DLV#native-directives)
