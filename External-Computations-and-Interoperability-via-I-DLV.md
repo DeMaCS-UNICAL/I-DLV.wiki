@@ -126,7 +126,7 @@ Then, the unique answer sets of the program would be, instead:
     compute_sum(1,1,"2"). compute_sum(1,2,"3"). compute_sum(1,3,"4").
     compute_sum(2,2,"4"). compute_sum(2,3,"5"). compute_sum(3,3,"6").
 
-# Internal Directives
+# Native Directives
 
 ## SQL Directives
 
