@@ -77,16 +77,16 @@ In order to obtain the ground program in textual format type:
 
 * `--no-MS` disable the magic sets rewriting.
 
-* `--decomp` configure the decomposition rewriting:
-  *  0 = ALWAYS (Each rule which is decomposable, is decomposed),
-  *  1 = NEVER (Do not decompose any rule),
-  *  2 = COST_ESTIMATION (Default, decompose a rule if its decomposition is estimated as convenient).
+* `--decomp` configure the decomposition rewriting, inspired by [LPOPT](http://dbai.tuwien.ac.at/proj/lpopt/):
+  *  0 = Always (Each rule which is decomposable, is decomposed),
+  *  1 = Never (Do not decompose any rule),
+  *  2 = _Heuristic mode_ (Default, decompose a rule if its decomposition is estimated as convenient).
 
 * `--decomp-algorithm` set the decomposition algorith:
-  *  0 = MINIMUM_DEGREE (Default),
-  *  1 = MAXIMUM_CARDINALITY_SEARCH,
-  *  2 = MIN_FILL,
-  *  3 = NATURAL_ORDERING.
+  *  0 = _Minimum Degree_ (Default),
+  *  1 = _Maximum Cardinality Search_,
+  *  2 = _Minimum Fill_,
+  *  3 = _Natural Ordering_.
 
 * `--decomp-seed` Set the random seed for the decomposition rewriting (Default 0).
 
