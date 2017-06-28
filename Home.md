@@ -75,7 +75,22 @@ In order to obtain the ground program in textual format type:
 
 * `--FB ` enable brave reasoning.
 
-* `--no-MS` disable the Magic Sets rewriting.
+* `--no-MS` disable the magic sets rewriting.
+
+* `--decomp` configure the decomposition rewriting:
+  *  0 = ALWAYS (Each rule which is decomposable, is decomposed),
+  *  1 = NEVER (Do not decompose any rule),
+  *  2 = COST_ESTIMATION (Default, decompose a rule if its decomposition is estimated as convenient).
+
+* `--decomp-algorithm` set the decomposition algorith:
+  *  0 = MINIMUM_DEGREE (Default),
+  *  1 = MAXIMUM_CARDINALITY_SEARCH,
+  *  2 = MIN_FILL,
+  *  3 = NATURAL_ORDERING.
+
+* `--decomp-seed` Set the random seed for the decomposition rewriting (Default 0).
+
+* `--decomp-threshold` set the decomposition threshold (Allowed values: [0,1], Default 0.5).
 
 ### Statistics Options
 
@@ -108,7 +123,6 @@ where `Ordering_Type` is a number representing an ordering strategy. In addition
 As for indexing, directives on a per-atom basis can be given; the next annotation, for instance, request that, in the subsequent rule, atom `a(X,Y,Z)` is indexed, if possible, with a double-index on the first and third arguments:
 
       %@rule_atom_indexed(@atom=a(X,Y,Z),@arguments={0,2}).
-
 
 Multiple preferences can be expressed via different annotations; in case of conflicts, priority is given to the first. In addition, preferences can also be specified at a "global" scope, by replacing the rule directive with the global one. 
 While a rule annotation must precede the intended rule, global annotations can appear at any line in the input program. Both global and rule annotations can be expressed in the same program; in case of overlap on a particular rule/setting, priority is given to the rule ones.
