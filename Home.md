@@ -10,6 +10,8 @@ The source code of _I-DLV_ can be downloaded [here](https://github.com/DeMaCS-UN
 
 On Linux O.S. in order to build _I-DLV_ is required g++-4.9 (or more recent).
 
+It is also required the library [HTD](https://github.com/mabseher/htd/releases), version "htd 1.1 (rc1-bugfix)". 
+
 By typing:
 
         make
