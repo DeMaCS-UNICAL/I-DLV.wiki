@@ -2,12 +2,13 @@ I-DLV is intended as a tool to ease the interoperability of ASP with external so
 knowledge. To comply with this purpose, its input language, still supporting [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.01c.pdf), has also been enriched with explicit constructs for demanding computations to external components.
 
 # Installation
-In order to obtain a version of _I-DLV_ with Python3 support it is needed to build its source code, available [here](https://github.com/DeMaCS-UNICAL/I-DLV/tree/external).
+In order to obtain a version of _I-DLV_ with Python3 support it is needed to build its source code, available [here](https://github.com/DeMaCS-UNICAL/I-DLV).
 
 On Linux O.S. in order to build _I-DLV_ are required:
   1. g++-4.9 (or more recent);
-  2. the libraries unixodbc, libodbc1, librdf0-dev;
-  3. the library python3.4-dev (or more recent).
+  2. the tool flex and bison;
+  3. the libraries unixodbc, libodbc1, librdf0-dev;
+  4. the library python3.4-dev (or more recent).
 
 By typing:
 
