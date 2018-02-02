@@ -6,7 +6,7 @@ In order to obtain a version of _I-DLV_ with Python3 support it is needed to bui
 
 On Linux O.S. in order to build _I-DLV_ are required:
   1. g++-4.9 (or more recent);
-  2. the tool flex and bison;
+  2. the tools flex and bison;
   3. the libraries unixodbc, libodbc1, librdf0-dev;
   4. the library python3.4-dev (or more recent).
 
