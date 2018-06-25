@@ -5,7 +5,7 @@ _I-DLV_ is intended as the new intelligent grounder of the logic-based Artificia
 # Download
 You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
-# Installation
+<!-- # Installation
 The source code of _I-DLV_ can be downloaded [here](https://github.com/DeMaCS-UNICAL/I-DLV.git).
 
 On Linux O.S. in order to build _I-DLV_ is required g++-4.9 (or more recent) and the tools flex and bison.
@@ -17,6 +17,7 @@ By typing:
         make
 
 an _I-DLV_ executable file will be generated in the _build/release_ folder.
+-->
 
 # Usage
 
