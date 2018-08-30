@@ -10,20 +10,6 @@ On Linux O.S. in order to use the functionalists of _I-DLV_ herein described, ar
   1. the libraries unixodbc, libodbc1, librdf0-dev;
   2. the library python3.5-dev (if you are using Python3) or python2.7-dev (if you are using Python2).
 
-By typing:
-
-        make
-
-an _I-DLV_ executable file will be generated in the _build/release_ folder.
-
-By default, it is built a version in which Python external atoms and SQL/SPARQL directives are not included. 
-
-However, by editing the makefile it can be specified the features to include. 
-
-To this purpose, are defined the variables **WITH-PYTHON**, **WITH-SPARQL**, **WITH-SQL**, that by default are set to 0. 
-
-Changing their values to 1 enable the support, respectively for, python external atoms, SQL directives, SPARQL directives.
-
 # Python External Atoms
 
 ## Syntax and Intuitive Semantics
