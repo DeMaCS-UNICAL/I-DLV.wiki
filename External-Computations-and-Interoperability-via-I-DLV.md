@@ -8,7 +8,7 @@ Different binaries are available for different Python versions; have a look at t
 
 On Linux O.S. in order to use the functionalists of _I-DLV_ herein described, are required:
   1. the libraries **unixodbc**, **libodbc1**, **librdf0-dev**;
-  2. the library python3.5-dev (if you are using Python3) or python2.7-dev (if you are using Python2).
+  2. the library **python3.5-dev** (if you are using Python3) or **python2.7-dev** (if you are using Python2).
 
 In addition, in order to use the SPARQL remote directives the following Python modules are required: 
   1. **rdflib**;
