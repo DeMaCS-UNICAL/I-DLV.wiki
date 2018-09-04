@@ -105,9 +105,12 @@ In order to obtain the ground program in textual format type:
 
 * `--decomp-threshold` sets the decomposition threshold (Allowed values: [0,1], Default 0.5).
 
-* `--decomp-iterations`  sets the decomposition tentative iterations (Allowed values: [0,20], Default 5).
+* `--decomp-size-body-limit` sets the maximum allowed number of literals in rules body for which the fitness mechanism has be enabled (Default 10).
 
 * `--decomp-limit` sets the decomposition not improvement limits (Allowed values: [0,20] and <= of decomposition iterations, Default 3).
+
+* `--decomp-iterations`  sets the decomposition tentative iterations (Allowed values: [0,20], Default 5).
+* `--decomp-no-fitness` disables the fitness mechanism of decomposition rewriting.
 
 
 ### Statistics Options
