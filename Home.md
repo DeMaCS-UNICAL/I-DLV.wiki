@@ -35,31 +35,40 @@ In order to obtain the ground program in textual format type:
 # Command-line Options
 
 ### Output Options 
-* `--silent` suppress the startup banner and blank lines.
+* `--silent` suppresses the startup banner and blank lines.
 
-* `--no-facts` suppress the printing of EDB.
+* `--no-facts` suppresses the printing of EDB.
 
-* `--output-format` set the output format: 0=Numeric, 1=Textual.
+* `--output-format` sets the output format: 
+  * 0=smodels numeric format (Default);
+  * 1=plain textual format;
+  * 2=query textual format, (if the input program contains a query, only its answer(s) are printed);
+  * 3=aspif numeric format.
 
-* `--t` print in textual mode.
+* `--t` prints in textual mode (same behaviour of --output-format=1).
 
-* `--filter` filter the specified predicates with the specified arity. Example: --filter=p1/2,p2/3.
+* `--filter` filters the specified predicates with the specified arity. Example: --filter=p1/2,p2/3.
 
-* `--print-rewriting` print the rewritten program.
+* `--print-rewriting` prints the rewritten program.
 
-* `--query` print the results of the input query.
+* `--query` prints the results of the input query (same behaviour of --output-format=2).
 
 ### Grounding Options 
 
-* `--check-edb-duplication` if present, remove duplicate EDB.
+* `--check-edb-duplication` if present, duplicates in EDB are removed.
 
-* `--rewriting` set the rewriting strategy to adopt for choice rules: 0: Native Rewriting (Default); 1: By means of disjunction.
+* `--choice-rewriting` sets the rewriting strategy to adopt for choice rules:
+  * 0=by means of disjunction;
+  * 1=by rewriting choice rules into smaller choice rules (Default);
+  * 2=by rewriting choice rules in a compact way.
 
-* `--rewrite-arith-terms `enable the rewriting of arithmetic terms into assignment built-in atoms.
+* `--rewrite-arith-terms ` enables the rewriting of arithmetic terms into assignment built-in atoms.
 
-* `--align-dictionaries ` enable the dictionaries alignment mechanism.
+* `--align-dictionaries ` enables the dictionaries alignment mechanism.
 
-* `--ordering`  set the body ordering criterion:
+* `--look-ahead ` enables the look ahead mechanism.
+
+* `--ordering`  sets the body ordering criterion:
   *  0 = A basic ordering strategy that applies minor changes to the original ordering just to ensure a correct evaluation; 
   *  1 = _DLV Combined Criterion_, the ordering criterion applied in [DLV](http://www.dlvsystem.com/) (See http://dblp.org/rec/html/conf/lpnmr/LeonePS01);
   *  2 = _Combined+ Criterion_ (Default), a criterion that enhances the _Combined_ one by considering comparisons;
@@ -70,30 +79,36 @@ In order to obtain the ground program in textual format type:
 
 * `--no-isolated-filter` disable the filtering mechanism of isolated variables.
 
-* `--no-projection` disable the projection rewriting of irrelevant variables.
+* `--no-projection` disables the projection rewriting.
+  *  0 = disables every projection rewriting; 
+  *  1 = disables the rewriting of isolated variables; 
+  *  2 = disables the rewriting of functional terms. 
 
-* `--indexing`  set the indexing terms for the specified predicates. Example: `--indexing=p/3={0,1};p/2={1}`.
+* `--indexing`  sets the indexing terms for the specified predicates. Example: `--indexing=p/3={0,1};p/2={1}`.
 
-* `--FC ` enable cautious reasoning.
+* `--FC ` enables cautious reasoning.
 
-* `--FB ` enable brave reasoning.
+* `--FB ` enables brave reasoning.
 
-* `--no-MS` disable the magic sets rewriting.
+* `--no-magic-sets` disables the magic sets rewriting.
 
-* `--decomp` configure the decomposition rewriting, inspired by [LPOPT](http://dbai.tuwien.ac.at/proj/lpopt/):
-  *  0 = Always (Each rule which is decomposable, is decomposed),
-  *  1 = Never (Do not decompose any rule),
-  *  2 = _Heuristic mode_ (Default, decompose a rule if its decomposition is estimated as convenient).
+* `--decomp` configures the decomposition rewriting, inspired by [LPOPT](http://dbai.tuwien.ac.at/proj/lpopt/):
+  *  0 = Always (Each decomposable rule is decomposed according to the best estimated decomposition);
+  *  1 = Never (Do not decompose any rule);
+  *  2 = _Heuristic mode_ (Default, Each decomposable rule is decomposed according to the best estimated decomposition only if its decomposition is estimated as convenient).
 
-* `--decomp-algorithm` set the decomposition algorith:
+* `--decomp-algorithm` sets the decomposition algorith:
   *  0 = _Minimum Degree_ (Default),
   *  1 = _Maximum Cardinality Search_,
   *  2 = _Minimum Fill_,
   *  3 = _Natural Ordering_.
 
-* `--decomp-seed` Set the random seed for the decomposition rewriting (Default 0).
+* `--decomp-threshold` sets the decomposition threshold (Allowed values: [0,1], Default 0.5).
 
-* `--decomp-threshold` set the decomposition threshold (Allowed values: [0,1], Default 0.5).
+* `--decomp-iterations`  sets the decomposition tentative iterations (Allowed values: [0,20], Default 5).
+
+* `--decomp-limit` sets the decomposition not improvement limits                                        (Allowed values: [0,20] and <= of decomposition iterations, Default 3).
+
 
 ### Statistics Options
 
