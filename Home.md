@@ -127,7 +127,7 @@ In order to obtain the ground program in textual format type:
 _I-DLV_ introduces a new special feature for facilitating system customization and tuning: **annotations** of ASP
 code. _I-DLV_ annotations allow to give explicit directions on the internal grounding process, at a more fine-grained level with respect to the command-line options: they "annotate"  the ASP code in a Java-like fashion while embedded in comments, so that the resulting programs can still be given as input to other ASP systems, without any modification. 
 
-Syntactically, all annotation start with the prefix  "%@" and end with a dot ("."). The current _I-DLV_ release supports annotations for customizing two of the major aspects of the grounding process, body ordering and indexing; additional options are being developed.
+Syntactically, all annotation start with the prefix  "%@" and end with a dot ("."). Currently, _I-DLV_ supports annotations for customizing two of the major aspects of the grounding process, body ordering and indexing as well as further optimizations intervening in its grounding process.
 
 A specific body ordering strategy can be explicitly requested for any rule, simply preceding it with the line:
 
@@ -141,6 +141,24 @@ where `Ordering_Type` is a number representing an ordering strategy. In addition
 As for indexing, directives on a per-atom basis can be given; the next annotation, for instance, request that, in the subsequent rule, atom `a(X,Y,Z)` is indexed, if possible, with a double-index on the first and third arguments:
 
       %@rule_atom_indexed(@atom=a(X,Y,Z),@arguments={0,2}).
+
+The projection rewriting can be customized for any rule, by preceding it with the line:
+
+      %@rule_projection(n).
+
+where _n_ can either 0, 1 or 2, as for the command-line projection option described above.
+
+The rewriting of arithmetic terms, disabled by default, can be enabled for any rule, by specifying before it the following annotation:
+
+      %@rule_rewrite_arith().
+
+Similarly, the aligning substitutions technique disabled by default, can be enabled for a specific rule by preceding it with:
+
+      %@rule_align_substitutions().
+
+while, for enabling the look-ahead technique, the annotation to use is the following:
+
+      %@rule_look_ahead().
 
 Multiple preferences can be expressed via different annotations; in case of conflicts, priority is given to the first. In addition, preferences can also be specified at a "global" scope, by replacing the rule directive with the global one. 
 While a rule annotation must precede the intended rule, global annotations can appear at any line in the input program. Both global and rule annotations can be expressed in the same program; in case of overlap on a particular rule/setting, priority is given to the rule ones.
