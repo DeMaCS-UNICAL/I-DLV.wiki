@@ -107,7 +107,7 @@ In order to obtain the ground program in textual format type:
 
 * `--decomp-iterations`  sets the decomposition tentative iterations (Allowed values: [0,20], Default 5).
 
-* `--decomp-limit` sets the decomposition not improvement limits                                        (Allowed values: [0,20] and <= of decomposition iterations, Default 3).
+* `--decomp-limit` sets the decomposition not improvement limits (Allowed values: [0,20] and <= of decomposition iterations, Default 3).
 
 
 ### Statistics Options
@@ -133,7 +133,7 @@ A specific body ordering strategy can be explicitly requested for any rule, simp
 
      %@rule_ordering(@value=Ordering_Type).
 
-where `Ordering_Type` is a number representing an ordering strategy. In addition, it is possible to specify a particular partial order among atoms, no matter the employed ordering strategy, by means of before and after directives. For instance, in the next example _I-DLV_ is forced to always put literals `a(X,Y )` and `X = #count{Z :`
+where `Ordering_Type` is a number representing an ordering strategy. In addition, it is possible to specify a particular partial order among atoms, no matter the employed ordering strategy, by means of before and after directives. For instance, in the next example _I-DLV_ is forced to always put literals `a(X,Y)` and `X = #count{Z :`
 `c(Z)}}` before literal `f(X,Y )` , whatever the order chosen:
 
      %@rule_partial_order(@before={a(X,Y),X=#count{Z:c(Z)}},@after={f(X,Y)}).
