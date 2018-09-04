@@ -98,10 +98,10 @@ In order to obtain the ground program in textual format type:
   *  2 = _Heuristic mode_ (Default, Each decomposable rule is decomposed according to the best estimated decomposition only if its decomposition is estimated as convenient).
 
 * `--decomp-algorithm` sets the decomposition algorith:
-  *  0 = _Minimum Degree_ (Default),
-  *  1 = _Maximum Cardinality Search_,
-  *  2 = _Minimum Fill_,
-  *  3 = _Natural Ordering_.
+  *  0 = Minimum Degree (Default); 
+  *  1 = Maximum Cardinality Search; 
+  *  2 = Minimum Fill; 
+  *  3 = Natural Ordering.
 
 * `--decomp-threshold` sets the decomposition threshold (Allowed values: [0,1], Default 0.5).
 
@@ -112,15 +112,15 @@ In order to obtain the ground program in textual format type:
 
 ### Statistics Options
 
-* `--time` print the grounding time of each rule.
+* `--time` the system prints the grounding time of each rule.
 
-* `--gstats` display grounding statistics.
+* `--gstats` the system displays grounding statistics.
 
 ### General Options
 
-* `--help`  print this guide and exit.
+* `--help` the system prints this guide and exit.
 
-* `--stdin`  read input from standard input.
+* `--stdin`  the system reads input from standard input.
 
 # Inline Customization: Annotations
 
