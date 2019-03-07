@@ -2,18 +2,8 @@ I-DLV is intended as a tool to ease the interoperability of ASP with external so
 knowledge. To comply with this purpose, its input language, still supporting [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.01c.pdf), has also been enriched with explicit constructs for demanding computations to external components.
 
 # Download
-Different binaries are available for different Python versions; have a look at the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases). For specific requests write to i-dlv@googlegroups.com.
-
-<!-- available [here](https://github.com/DeMaCS-UNICAL/I-DLV.git). -->
-
-On Linux O.S. in order to use the functionalists of _I-DLV_ herein described, are required:
-  1. the libraries **unixodbc**, **libodbc1**, **librdf0-dev**;
-  2. the library **python3.5-dev** (if you are using Python3) or **python2.7-dev** (if you are using Python2).
-
-In addition, in order to use the SPARQL remote directives the following Python modules are required: 
-  1. **rdflib**;
-  2. **SPARQLWrapper**.
-
+Different binaries are available; please, have a look at the [release section of github](https://github.com/DeMaCS-
+UNICAL/I-DLV/releases).
 
 # Python External Atoms
 
