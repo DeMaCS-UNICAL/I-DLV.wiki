@@ -2,8 +2,7 @@ I-DLV is intended as a tool to ease the interoperability of ASP with external so
 knowledge. To comply with this purpose, its input language, still supporting [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.01c.pdf), has also been enriched with explicit constructs for demanding computations to external components.
 
 # Download
-Different binaries are available; please, have a look at the [release section of github](https://github.com/DeMaCS-
-UNICAL/I-DLV/releases).
+Different binaries are available; please, have a look at the [release section](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
 # Python External Atoms
 
