@@ -2,6 +2,12 @@
 
 _I-DLV_ is intended as the new intelligent grounder of the logic-based Artificial Intelligence system [DLV](http://www.dlvsystem.com): it is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ core instantiation mechanism is based on semi-naive database techniques that proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large. _I-DLV_ is also a full-fledged deductive database system, supporting query answering powered by the Magic Sets technique.
 
+# Citation
+
+Francesco Calimeri, Davide Fuscà, Simona Perri, Jessica Zangari: [I-DLV: The new intelligent grounder of DLV](    https://dblp.org/rec/journals/ia/CalimeriFPZ17) Intelligenza Artificiale 11(1): 5-20 (2017)
+
+
+
 # Download
 You can download the latest stable release of _I-DLV_ in the [release section of github](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
