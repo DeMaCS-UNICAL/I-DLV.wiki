@@ -1,0 +1,174 @@
+# Table of contents
+1. [ _OI-DLV_ ](#intro)
+2. [ Download ](#download)
+3. [ Usage ](#usage)
+4. [ XML commands scripts ](#xmlscripts)
+   * [ Load program ](#load)
+   * [ Ground program ](#ground)
+   * [ Reset ](#reset)
+   * [ Exit ](#exit)
+5. [ Command-line options ](#commandline)
+6. [ Example ](#example)
+7. [ Team ](#team)
+
+<a name="intro"></a>
+
+# OI-DLV
+
+_OI-DLV_ is intended as the _**incremental**_ version of the intelligent grounder _I-DLV_: as its standard version, _OI-DLV_ is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _OI-DLV_  instantiation mechanism 
+allows repeated "shots" in which previous instantiations are reused and updated according to the so-called "overgrounding technique". 
+
+
+## How to Cite _OI-DLV_ 
+
+[<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Journal Article" width="12" height="12" />](https://dblp.org/rec/journals/tplp/CalimeriIPPZ19) [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1017/S1471068419000292) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/bibtex/journals/tplp/CalimeriIPPZ19) [Francesco Calimeri, Giovambattista Ianni, Francesco Pacenza, Simona Perri, Jessica Zangari: Incremental Answer Set Programming with Overgrounding. TPLP 2019: 957-973](https://doi.org/10.1017/S1471068419000292)
+
+
+<a name="download"></a>
+
+# Download
+You can download a _beta_ release of _OI-DLV_ [here](https://www.mat.unical.it/pacenza/storage/idlv-incremental.zip).
+
+<a name="usage"></a>
+# Usage
+
+It is possible to use the `OI-DLV` system in different ways:
+
+ * Run the system without any command-line options. The system will wait for user input.
+
+        ./oidlv
+
+ * Forces output to be printed in textual format (see all the available options below).
+ 
+        ./oidlv -t
+
+ * Run the system with an associate XML file containing a set of instructions that has to be executed. The output will be printed in textual format.
+
+        ./oidlv -t < file.xml
+
+<a name="xmlscripts"></a>
+
+# XML Command Scripts
+
+_OI-DLV_ is intended to be executed as a process which is kept alive in memory. Users can communicate with the process by simply piping XML commands specifying the desired tasks. A permanent in-memory instantiation can be created, updated and piped to a given ASP solver. 
+
+Currently, the following XML commands are available:
+
+<a name="load"></a>
+
+## Load Command
+The tag `load` can be used to form an XML element that requests to load input programs or data; the admitted attribute is:
+ 
+ * `path` a file path pointing to the data to be loaded, in ASP-CORE-2 format.
+
+#### **Example of <span style="color:#b80000">load</span> tag**
+    <load path="./recursion.0.asp"/>
+
+<a name="ground"></a>
+
+## Ground Command
+The tag `ground` can be used to form an XML statement that instructs _OI-DLV_ to ground/update the current logic program and, possibly, send the current instantiation to a solver; the admitted attributes are:
+
+ * `run_mode`, which can be set to the following 3 values:
+   * `print`: the current ground program is updated and the result is printed on **stdout** _(default)_;
+   * `updateonly`: the current ground program is updated in memory and no output is provided;
+   * `solve`: the current ground program is updated in memory and, then, piped to a solver. By default, the ground program is sent to the `wasp` solver (it is assumed that `wasp` is reachable in the default user `PATH`). The solver output will be printed on **stdout**. 
+     * `solve_with`: the default solver and its command-line options can be overriden when this value is specified. 
+
+
+#### **Example of <span style="color:#b80000">ground</span> tag**
+
+ * _OI-DLV_ updates the ground program and prints the result on **stdout**:
+                    
+        <ground/>
+ 
+ * _OI-DLV_ produces the ground program without printing the result
+
+        <ground run_mode="updateonly"/>
+
+ * _OI-DLV_ produces the ground and pipes the result to a solver (`wasp` in this example). <br/> Note that `--mode=wasp` and `--printonlyoptimum` are options of the `dlv2` system.
+
+        <ground run_mode="solve" solve_with="./dlv2 --mode=wasp --printonlyoptimum"/>
+
+<a name="reset"></a>
+
+## Reset Command
+The tag `reset` can be used to form an XML element that requests to reset all data loaded so far. No attribute is admitted.
+
+#### **Example of <span style="color:#b80000">reset</span> tag**
+    <reset/>
+
+<a name="exit"></a>
+
+## Exit command
+The tag `exit` can be used to form an XML element that requests to close the process. No attribute is admitted.
+
+#### **Example of <span style="color:#b80000">exit</span> tag**
+    <exit/>
+
+<a name="commandline"></a>
+
+# Command-line Options
+
+### Output Options 
+* `-t`, `--textual` prints in textual mode (same behaviour of `--output=1`), instead of the default numeric.
+
+* `--filter` filters the specified predicates with the specified arity. Example: --filter=p1/2,p2/3.
+
+* `--print-rewriting` prints in STDERR the rewritten program as preprocessed by IDLV.
+
+### Statistics Options
+
+* `--time` the system prints the grounding time of each rule.
+
+* `--gstats` the system displays grounding statistics.
+
+### General Options
+
+* `--help` the system prints this guide and exit.
+
+* `--stdin` the system reads input from standard input _(default)_.
+
+* `--mode` set the execution mode:
+  * `0 = Console`: the user provides commands via standard input.
+  * `1 = Server`: the user provides commands via a connection over the IP and port numbers at which the system is reachable.
+
+    By default `--mode` is set to `0`. 
+
+* `--port` set the port number in server mode (by default, it is set to `4790`).
+
+<a name="example"></a>
+
+# Full Working Example
+A zip archive with a full working example can be download here. File included in the zip archive are listed in the following.
+
+ * **`test`** folder containing: 
+   * `recursion.*.asp`: ASP files given in input to _OI-DLV_.
+   * `template.xml`: it is an XML file containing all the instructions that have to be executed by _OI-DLV_.
+
+          <load path="test/recursion.0.asp"/>
+          <ground run_mode="updateonly"/>
+          <load path="test/recursion.1.asp"/>
+          <ground run_mode="solve" solve_with="./solver/dlv2 --mode=wasp --printonlyoptimum"/>
+          <load path="test/recursion.2.asp"/>
+          <ground run_mode="solve" solve_with="./solver/clingo5. --mode=clasp --verbose=0"/>
+          <reset/>
+          <exit/>
+
+ * **`solver`** folder containing: 
+   * `dlv2`: binaries of systems that integrate an ASP solver.
+
+ 
+ ## How to run the example
+    ./idlv-incremental/oidlv < test/template.xml
+
+
+<a name="team"></a>
+
+# Core Team [<img src="https://link.springer.com/springerlink-static/images/svg/email.svg" alt title="Send e-mail" width="20" height="20" />](mailto:calimeri@mat.unical.it,ianni@mat.unical.it,pacenza@mat.unical.it,perri@mat.unical.it,zangari@mat.unical.it)
+
+* Francesco Calimeri
+* Giovambattista Ianni
+* Francesco Pacenza
+* Simona Perri
+* Jessica Zangari
