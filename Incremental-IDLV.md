@@ -151,7 +151,7 @@ A zip archive with a full working example can be download here. File included in
           <load path="test/recursion.1.asp"/>
           <ground run_mode="solve" solve_with="./solver/dlv2 --mode=wasp --printonlyoptimum"/>
           <load path="test/recursion.2.asp"/>
-          <ground run_mode="solve" solve_with="./solver/clingo5. --mode=clasp --verbose=0"/>
+          <ground run_mode="solve" solve_with="./solver/clingo5.4 --mode=clasp --verbose=0"/>
           <reset/>
           <exit/>
 
