@@ -10,3 +10,17 @@
 ### External Computations and Interoperability via IDLV
 1. [Python External Atoms](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations-and-Interoperability-via-I-DLV#python-external-atoms)
 2. [Native Directives](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations-and-Interoperability-via-I-DLV#native-directives)
+
+***
+### Incremental IDLV
+1. [ _OI-DLV_ ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#intro)
+2. [ Download ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#download)
+3. [ Usage ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#usage)
+4. [ XML commands scripts ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#xmlscripts)
+   * [ Load program ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#load)
+   * [ Ground program ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#ground)
+   * [ Reset ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#reset)
+   * [ Exit ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#exit)
+5. [ Command-line options ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#commandline)
+6. [ Example ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#example)
+7. [ Team ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#team)
