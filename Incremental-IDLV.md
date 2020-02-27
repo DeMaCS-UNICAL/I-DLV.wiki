@@ -161,7 +161,7 @@ A zip archive with a full working example can be download here. File included in
     <reset/>
     <exit/>
 
- ## How to run the example
+ ## How to run the examples
     ./idlv-incremental/oidlv < test/disjunction/template.xml
     ./idlv-incremental/oidlv < test/recursion/template.xml
 
