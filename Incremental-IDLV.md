@@ -1,18 +1,3 @@
-# Table of contents
-1. [ _OI-DLV_ ](#intro)
-2. [ Download ](#download)
-3. [ Usage ](#usage)
-4. [ XML commands scripts ](#xmlscripts)
-   * [ Load program ](#load)
-   * [ Ground program ](#ground)
-   * [ Reset ](#reset)
-   * [ Exit ](#exit)
-5. [ Command-line options ](#commandline)
-6. [ Example ](#example)
-7. [ Team ](#team)
-
-<a name="intro"></a>
-
 # OI-DLV
 
 _OI-DLV_ is intended as the _**incremental**_ version of the intelligent grounder _I-DLV_: as its standard version, _OI-DLV_ is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _OI-DLV_  instantiation mechanism 
@@ -139,28 +124,46 @@ The tag `exit` can be used to form an XML element that requests to close the pro
 
 <a name="example"></a>
 
-# Full Working Example
+# Full Working Examples
 A zip archive with a full working example can be download here. File included in the zip archive are listed in the following.
 
  * **`test`** folder containing: 
-   * `recursion.*.asp`: ASP files given in input to _OI-DLV_.
+   * `recursion/recursion.*.asp`: ASP files given in input to _OI-DLV_.
+   * `disjunction/disjunction.*.asp`: ASP files given in input to _I-DLV Incremental_.
    * `template.xml`: it is an XML file containing all the instructions that have to be executed by _OI-DLV_.
-
-          <load path="test/recursion.0.asp"/>
-          <ground run_mode="updateonly"/>
-          <load path="test/recursion.1.asp"/>
-          <ground run_mode="solve" solve_with="./solver/dlv2 --mode=wasp --printonlyoptimum"/>
-          <load path="test/recursion.2.asp"/>
-          <ground run_mode="solve" solve_with="./solver/clingo5.4 --mode=clasp --verbose=0"/>
-          <reset/>
-          <exit/>
-
  * **`solver`** folder containing: 
    * `dlv2`: binaries of systems that integrate an ASP solver.
 
  
+ ## Example 1 - Disjunction test case
+
+    <load path="test/disjunction/disjunction.0.asp"/>
+    <load path="test/disjunction/disjunction.1.asp"/>
+    <ground run_mode="solve" solve_with="./solver/dlv2 --mode=wasp --silent -n0"/>
+    <load path="test/disjunction/disjunction.2.asp"/>
+    <ground run_mode="solve" solve_with="./solver/dlv2 --mode=wasp --silent -n0"/>
+    <load path="test/disjunction/disjunction.3.asp"/>
+    <ground run_mode="solve" solve_with="./solver/dlv2 --mode=wasp --silent -n0"/>
+    <load path="test/disjunction/disjunction.4.asp"/>
+    <ground run_mode="solve" solve_with="./solver/dlv2 --mode=wasp --silent -n0"/>
+    <reset/>
+    <exit/>
+
+
+## Example 2 - Recursion test case
+
+    <load path="test/recursion/recursion.0.asp"/>
+    <ground run_mode="updateonly"/>
+    <load path="test/recursion/recursion.1.asp"/>
+    <ground run_mode="solve" solve_with="./solver/dlv2 --mode=wasp --silent"/>
+    <load path="test/recursion/recursion.2.asp"/>
+    <ground run_mode="solve" solve_with="./solver/clingo5.4 --mode=clasp --verbose=0"/>
+    <reset/>
+    <exit/>
+
  ## How to run the example
-    ./idlv-incremental/oidlv < test/template.xml
+    ./idlv-incremental/oidlv < test/disjunction/template.xml
+    ./idlv-incremental/oidlv < test/recursion/template.xml
 
 
 <a name="team"></a>
