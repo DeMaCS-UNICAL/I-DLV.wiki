@@ -23,4 +23,5 @@
    * [ Exit ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#exit)
 5. [ Command-line options ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#commandline)
 6. [ Example ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#example)
-7. [ Team ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#team)
+7. [ Benchmarks ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#benchmarks)
+8. [ Team ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#team)
