@@ -12,12 +12,12 @@ allows repeated "shots" in which previous instantiations are reused and updated 
 <a name="download"></a>
 
 # Download
-You can download a _beta_ release of _OI-DLV_ [here](https://www.mat.unical.it/pacenza/storage/idlv-incremental.zip).
+You can download a _beta_ release of _I<sup>2</sup>-DLV_ [here](https://www.mat.unical.it/pacenza/storage/idlv-incremental.zip).
 
 <a name="usage"></a>
 # Usage
 
-It is possible to use the `OI-DLV` system in different ways:
+It is possible to use the `I<sup>2</sup>-DLV` system in different ways:
 
  * Run the system without any command-line options. The system will wait for user input.
 
@@ -35,7 +35,7 @@ It is possible to use the `OI-DLV` system in different ways:
 
 # XML Command Scripts
 
-_OI-DLV_ is intended to be executed as a process which is kept alive in memory. Users can communicate with the process by simply piping XML commands specifying the desired tasks. A permanent in-memory instantiation can be created, updated and piped to a given ASP solver. 
+_I<sup>2</sup>-DLV_ is intended to be executed as a process which is kept alive in memory. Users can communicate with the process by simply piping XML commands specifying the desired tasks. A permanent in-memory instantiation can be created, updated and piped to a given ASP solver. 
 
 Currently, the following XML commands are available:
 
@@ -52,7 +52,7 @@ The tag `load` can be used to form an XML element that requests to load input pr
 <a name="ground"></a>
 
 ## Ground Command
-The tag `ground` can be used to form an XML statement that instructs _OI-DLV_ to ground/update the current logic program and, possibly, send the current instantiation to a solver; the admitted attributes are:
+The tag `ground` can be used to form an XML statement that instructs _I<sup>2</sup>-DLV_ to ground/update the current logic program and, possibly, send the current instantiation to a solver; the admitted attributes are:
 
  * `run_mode`, which can be set to the following 3 values:
    * `print`: the current ground program is updated and the result is printed on **stdout** _(default)_;
@@ -63,15 +63,15 @@ The tag `ground` can be used to form an XML statement that instructs _OI-DLV_ to
 
 #### **Example of <span style="color:#b80000">ground</span> tag**
 
- * _OI-DLV_ updates the ground program and prints the result on **stdout**:
+ * _I<sup>2</sup>-DLV_ updates the ground program and prints the result on **stdout**:
                     
         <ground/>
  
- * _OI-DLV_ produces the ground program without printing the result
+ * _I<sup>2</sup>-DLV_ produces the ground program without printing the result
 
         <ground run_mode="updateonly"/>
 
- * _OI-DLV_ produces the ground and pipes the result to a solver (`wasp` in this example). <br/> Note that `--mode=wasp` and `--printonlyoptimum` are options of the `dlv2` system.
+ * _I<sup>2</sup>-DLV_ produces the ground and pipes the result to a solver (`wasp` in this example). <br/> Note that `--mode=wasp` and `--printonlyoptimum` are options of the `dlv2` system.
 
         <ground run_mode="solve" solve_with="./dlv2 --mode=wasp --printonlyoptimum"/>
 
@@ -128,9 +128,9 @@ The tag `exit` can be used to form an XML element that requests to close the pro
 A zip archive with a full working example can be download here. File included in the zip archive are listed in the following.
 
  * **`test`** folder containing: 
-   * `recursion/recursion.*.asp`: ASP files given in input to _OI-DLV_.
+   * `recursion/recursion.*.asp`: ASP files given in input to _I<sup>2</sup>-DLV_.
    * `disjunction/disjunction.*.asp`: ASP files given in input to _I-DLV Incremental_.
-   * `template.xml`: it is an XML file containing all the instructions that have to be executed by _OI-DLV_.
+   * `template.xml`: it is an XML file containing all the instructions that have to be executed by _I<sup>2</sup>-DLV_.
  * **`solver`** folder containing: 
    * `dlv2`: binaries of systems that integrate an ASP solver.
 
