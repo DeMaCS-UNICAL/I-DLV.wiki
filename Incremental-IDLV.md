@@ -178,7 +178,7 @@ A zip archive with a full working example can be download here. File included in
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
 :-------------------------:|:-------------------------:
-![](https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/mmedia_ground.png)  |  ![](https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/mmedia_times.png)
+<img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/mmedia_ground.png" width="455"/>  |  <img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/mmedia_times.png" width="455"/>
 
 ### Input program size
 PROGRAM SIZE |
@@ -192,7 +192,7 @@ Detailed _mmedia.csv_ file can be downloaded [here](https://www.mat.unical.it/pa
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
 :-------------------------:|:-------------------------:
-![](https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman10_ground.png)  |  ![](https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman10_times.png)
+<img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman10_ground.png" width="455"/>  |  <img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman10_times.png" width="455"/>
 
 ### Input program size
 PROGRAM SIZE |
@@ -206,7 +206,7 @@ Detailed _pacman10.csv_ file can be downloaded [here](https://www.mat.unical.it/
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
 :-------------------------:|:-------------------------:
-![](https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman20_ground.png)  |  ![](https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman20_times.png)
+<img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman20_ground.png" width="455"/>  |  <img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman20_times.png" width="455"/>
 
 ### Input program size
 PROGRAM SIZE |
@@ -221,7 +221,7 @@ Detailed _pacman20.csv_ file can be downloaded [here](https://www.mat.unical.it/
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
 :-------------------------:|:-------------------------:
-![](https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman30_ground.png)  |  ![](https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman30_times.png)
+<img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman30_ground.png" width="455"/>  |  <img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman30_times.png" width="455"/>
 
 ### Input program size
 PROGRAM SIZE |
