@@ -174,6 +174,7 @@ A zip archive with a full working example can be download here. File included in
 
 
 # Benchmarks
+For more details about benchmarks performed with I<sup>2</sup>DLV check the GitHub wiki page [I<sup>2</sup>DLV](https://github.com/DeMaCS-UNICAL/Incremental-maintenance-of-overgrounded-logic-programs-with-tailored-simplifications/wiki/Incremental-IDLV)
 ## Content Caching
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
