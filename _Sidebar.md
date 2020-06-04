@@ -13,7 +13,7 @@
 
 ***
 ### Incremental IDLV
-1. [ _OI-DLV_ ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#intro)
+1. [ _I<sup>2</sup>-DLV_ ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#intro)
 2. [ Download ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#download)
 3. [ Usage ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#usage)
 4. [ XML commands scripts ](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/Incremental-IDLV#xmlscripts)
