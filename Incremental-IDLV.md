@@ -17,7 +17,7 @@ You can download a _beta_ release of _I<sup>2</sup>-DLV_ [here](https://www.mat.
 <a name="usage"></a>
 # Usage
 
-It is possible to use the `I<sup>2</sup>-DLV` system in different ways:
+It is possible to use the _I<sup>2</sup>-DLV_ system in different ways:
 
  * Run the system without any command-line options. The system will wait for user input.
 
