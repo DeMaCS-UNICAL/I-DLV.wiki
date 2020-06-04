@@ -1,6 +1,6 @@
-# OI-DLV
+# I<sup>2</sup>-DLV
 
-_OI-DLV_ is intended as the _**incremental**_ version of the intelligent grounder _I-DLV_: as its standard version, _OI-DLV_ is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _OI-DLV_  instantiation mechanism 
+_I<sup>2</sup>-DLV_ is intended as the _**incremental**_ version of the intelligent grounder _I-DLV_: as its standard version, _I<sup>2</sup>-DLV_ is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I<sup>2</sup>-DLV_  instantiation mechanism 
 allows repeated "shots" in which previous instantiations are reused and updated according to the so-called "overgrounding technique". 
 
 
@@ -21,15 +21,15 @@ It is possible to use the `OI-DLV` system in different ways:
 
  * Run the system without any command-line options. The system will wait for user input.
 
-        ./oidlv
+        ./i2dlv
 
  * Forces output to be printed in textual format (see all the available options below).
  
-        ./oidlv -t
+        ./i2dlv -t
 
  * Run the system with an associate XML file containing a set of instructions that has to be executed. The output will be printed in textual format.
 
-        ./oidlv -t < file.xml
+        ./i2dlv -t < file.xml
 
 <a name="xmlscripts"></a>
 
@@ -106,7 +106,7 @@ The tag `exit` can be used to form an XML element that requests to close the pro
 
 * `--time` the system prints the grounding time of each rule.
 
-* `--gstats` the system displays grounding statistics.
+* `--istats` the system displays incremental grounding statistics.
 
 ### General Options
 
@@ -162,8 +162,8 @@ A zip archive with a full working example can be download here. File included in
     <exit/>
 
  ## How to run the examples
-    ./idlv-incremental/oidlv < test/disjunction/template.xml
-    ./idlv-incremental/oidlv < test/recursion/template.xml
+    ./idlv-incremental/i2dlv < test/disjunction/template.xml
+    ./idlv-incremental/i2dlv < test/recursion/template.xml
 
 
 <a name="team"></a>
