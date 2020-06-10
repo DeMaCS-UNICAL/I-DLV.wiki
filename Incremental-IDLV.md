@@ -3,7 +3,6 @@
 _I<sup>2</sup>DLV_ is intended as the _**incremental**_ version of the intelligent grounder _I-DLV_: as its standard version, _I<sup>2</sup>DLV_ is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I<sup>2</sup>DLV_  instantiation mechanism 
 allows repeated "shots" in which previous instantiations are reused and updated according to the so-called "overgrounding technique". 
 
-
 ## How to Cite _I<sup>2</sup>DLV_ 
 
 [<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Journal Article" width="12" height="12" />](https://dblp.org/rec/journals/tplp/CalimeriIPPZ19) [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1017/S1471068419000292) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/bibtex/journals/tplp/CalimeriIPPZ19) [Francesco Calimeri, Giovambattista Ianni, Francesco Pacenza, Simona Perri, Jessica Zangari: Incremental Answer Set Programming with Overgrounding. TPLP 2019: 957-973](https://doi.org/10.1017/S1471068419000292)
@@ -11,8 +10,12 @@ allows repeated "shots" in which previous instantiations are reused and updated 
 
 <a name="download"></a>
 
+## ICLP 2020 - Additional Material
+Please, refer to this [page](https://github.com/DeMaCS-UNICAL/Incremental-maintenance-of-overgrounded-logic-programs-with-tailored-simplifications/wiki) for the additional material related to ICLP 2020 submission.
+
 # Download
 You can download a _beta_ release of _I<sup>2</sup>DLV_ [here](https://www.mat.unical.it/pacenza/storage/incremental-idlv/idlv-incremental.zip).
+
 
 <a name="usage"></a>
 # Usage
@@ -234,6 +237,14 @@ PROGRAM SIZE |
 
 Detailed _pacman30.csv_ file can be downloaded [here](https://www.mat.unical.it/pacenza/storage/incremental-idlv/csv/pacman30.csv).
 
+# Additional Material
+
+<a name="encodings"></a>
+
+## Encondings
+The encodings used in the plots are available online - [Download encodings](https://www.mat.unical.it/pacenza/storage/incremental-idlv/encodings/encodings.zip)
+
+<a name="csv"></a>
 
 ## CSV data
 All the data used in the plots can be found at the following links.
