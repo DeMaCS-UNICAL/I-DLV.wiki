@@ -176,7 +176,7 @@ A zip archive with a full working example can be download here. File included in
 # Benchmarks
 For more details about benchmarks performed with I<sup>2</sup>DLV check the GitHub wiki page [I<sup>2</sup>DLV](https://github.com/DeMaCS-UNICAL/Incremental-maintenance-of-overgrounded-logic-programs-with-tailored-simplifications/wiki/Incremental-IDLV)
 
-The benchmarks Pacman-10, Pacman-20 and Pacman-30 differ in the extension of the predicate distance, which is limited to a grid of respectively 10x10, 20x20 and 30x30 tiles. Results of the benchmark Pacman-30 are those presented in our paper.
+The benchmarks `Pacman-10`, `Pacman-20` and `Pacman-30` differ in the extension of the predicate distance, which is limited to a grid of respectively 10x10, 20x20 and 30x30 tiles. Results of the benchmark `Pacman-30` are those presented in our paper. 
 
 ## Content Caching
 ### Time performance
