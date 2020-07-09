@@ -135,7 +135,7 @@ The tag `exit` can be used to form an XML element that requests to close the pro
 <a name="example"></a>
 
 # Full Working Examples
-A zip archive with a full working example can be download here. File included in the zip archive are listed in the following.
+A zip archive with a full working example can be download [here](https://www.mat.unical.it/pacenza/storage/incremental-idlv/idlv-incremental.zip). File included in the zip archive are listed in the following.
 
  * **`test`** folder containing: 
    * `recursion/recursion.*.asp`: ASP files given in input to _I<sup>2</sup>DLV_.
