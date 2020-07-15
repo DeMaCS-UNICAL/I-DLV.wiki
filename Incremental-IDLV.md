@@ -4,7 +4,7 @@ _I<sup>2</sup>DLV_ is intended as the _**incremental**_ version of the intellige
 allows repeated "shots" in which previous instantiations are reused and updated according to the so-called "overgrounding technique". 
 
 ## How to Cite _I<sup>2</sup>DLV_ 
-
+<a name="papers"></a>
 [<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Journal Article" width="12" height="12" />](https://dblp.org/rec/journals/tplp/CalimeriIPPZ19) [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1017/S1471068419000292) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/bibtex/journals/tplp/CalimeriIPPZ19) [Francesco Calimeri, Giovambattista Ianni, Francesco Pacenza, Simona Perri, Jessica Zangari: Incremental Answer Set Programming with Overgrounding. TPLP 2019: 957-973](https://doi.org/10.1017/S1471068419000292)
 
 
@@ -22,7 +22,7 @@ You can download a _beta_ release of _I<sup>2</sup>DLV_ [here](https://www.mat.u
 
 It is possible to use the _I<sup>2</sup>DLV_ system in different ways:
 
- * Run the system without any command-line options. The system will wait for user input.
+ * Run the system without any command-line options. The system will wait for user input. The default incremental grounding policy is the one described in the [TPLP2019](#papers) paper.
 
         ./i2dlv
 
@@ -30,7 +30,7 @@ It is possible to use the _I<sup>2</sup>DLV_ system in different ways:
  
         ./i2dlv -t
 
- * Run the system enabling simplification and desimplification steps. The system will wait for user input.
+ * Run the system enabling simplification and desimplification steps as described in the [ICLP2020](https://github.com/DeMaCS-UNICAL/Incremental-maintenance-of-overgrounded-logic-programs-with-tailored-simplifications/wiki) submission. The system will wait for user input.
 
         ./i2dlv --isd 
 
