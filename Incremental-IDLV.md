@@ -22,7 +22,7 @@ You can download a _beta_ release of _I<sup>2</sup>DLV_ [here](https://www.mat.u
 
 It is possible to use the _I<sup>2</sup>DLV_ system in different ways:
 
- * Run the system without any command-line options. The system will wait for user input. The default incremental grounding policy is the one described in the [TPLP2019](#papers) paper.
+ * Run the system without any command-line options. The system will wait for user input. The default incremental grounding policy is the one described in the [TPLP2019](https://doi.org/10.1017/S1471068419000292) paper.
 
         ./i2dlv
 
