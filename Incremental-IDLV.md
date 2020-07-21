@@ -181,7 +181,7 @@ For more details about benchmarks performed with I<sup>2</sup>DLV check the GitH
 
 The benchmarks `Pacman-10`, `Pacman-20` and `Pacman-30` differ in the extension of the predicate distance, which is limited to a grid of respectively 10x10, 20x20 and 30x30 tiles. Results of the benchmark `Pacman-30` are those presented in our paper. 
 
-## Content Caching
+## **Content Caching**
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
 :-------------------------:|:-------------------------:
@@ -195,7 +195,7 @@ PROGRAM SIZE |
 Detailed _mmedia.csv_ file can be downloaded [here](https://www.mat.unical.it/pacenza/storage/incremental-idlv/csv/mmedia.csv).
 
 
-## Pacman size 10
+## **Pacman size 10**
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
 :-------------------------:|:-------------------------:
@@ -209,7 +209,7 @@ PROGRAM SIZE |
 Detailed _pacman10.csv_ file can be downloaded [here](https://www.mat.unical.it/pacenza/storage/incremental-idlv/csv/pacman10.csv).
 
 
-## Pacman size 20
+## **Pacman size 20**
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
 :-------------------------:|:-------------------------:
@@ -224,7 +224,7 @@ Detailed _pacman20.csv_ file can be downloaded [here](https://www.mat.unical.it/
 
 
 
-## Pacman size 30
+## **Pacman size 30**
 ### Time performance
 _I<sup>2</sup>DLV_ | _I<sup>2</sup>DLV_+SOLVER
 :-------------------------:|:-------------------------:
@@ -236,6 +236,11 @@ PROGRAM SIZE |
 <img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/pacman30_size.png" width="455"/>|
 
 Detailed _pacman30.csv_ file can be downloaded [here](https://www.mat.unical.it/pacenza/storage/incremental-idlv/csv/pacman30.csv).
+
+## **N-queens choice points**
+_I<sup>2</sup>DLV+SOLVER WITH SEMPLIFICATIONS_ | _I<sup>2</sup>DLV+SOLVER WITHOUT SEMPLIFICATIONS_
+:-------------------------:|:-------------------------:
+<img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/nqueens_choicePoints_isd.png" width="455"/>  |  <img src="https://www.mat.unical.it/pacenza/storage/incremental-idlv/images/nqueens_choicePoints_noisd.png" width="455"/>
 
 # Additional Material
 
