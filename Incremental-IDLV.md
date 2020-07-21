@@ -10,7 +10,7 @@ allows repeated "shots" in which previous instantiations are reused and updated 
 
 <a name="download"></a>
 
-## ICLP 2020 - Additional Material
+## ICLP 2020 Submission - Additional Material
 Please, refer to this [page](https://github.com/DeMaCS-UNICAL/Incremental-maintenance-of-overgrounded-logic-programs-with-tailored-simplifications/wiki) for the additional material related to ICLP 2020 submission.
 
 # Download
