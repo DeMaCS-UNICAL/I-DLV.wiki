@@ -1,6 +1,6 @@
 # I<sup>2</sup>DLV
 
-_I<sup>2</sup>DLV_ is intended as the _**incremental**_ version of the intelligent grounder _I-DLV_: as its standard version, _I<sup>2</sup>DLV_ is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I<sup>2</sup>DLV_  instantiation mechanism 
+_I<sup>2</sup>DLV_ is intended as the _**incremental**_ version of the intelligent grounder _I-DLV_: as its standard version, _I<sup>2</sup>DLV_ is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. The _I<sup>2</sup>DLV_  instantiation mechanism 
 allows repeated "shots" in which previous instantiations are reused and updated according to the so-called "overgrounding technique". 
 
 ## How to Cite _I<sup>2</sup>DLV_ 
