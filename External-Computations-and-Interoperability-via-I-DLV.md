@@ -1,10 +1,15 @@
 I-DLV is intended as a tool to ease the interoperability of ASP with external sources of
-knowledge. To comply with this purpose, its input language, still supporting [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.01c.pdf), has also been enriched with explicit constructs for demanding computations to external components.
+knowledge. To comply with this purpose, its input language, still supporting [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.01c.pdf), has also been enriched with explicit constructs for demanding computations to external components as well as internally handled facilities for handling list terms, strings, etc.
 
 # Download
 Different binaries are available; please, have a look at the [release section](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
 # Python External Atoms
+
+Users can provide via python scripts with ".py" extension externally defined functionalities. Further details are reported hereafter and in the related literature:
+
+[<img src="https://cdn.iconscout.com/icon/free/png-256/quote-16-433627.png" alt title="Cite" width="13" height="13" />](https://dblp.org/conf/aiia/CalimeriFPZ17)
+[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="See on dblp.org" />](https://dblp.org/conf/aiia/CalimeriFPZ17) Francesco Calimeri, Davide Fuscà, Simona Perri, Jessica Zangari. External Computations and Interoperability in the New DLV Grounder. AI*IA 2017: 172-185
 
 ## Syntax and Intuitive Semantics
 
@@ -61,7 +66,7 @@ A conversion type can be:
 
 In cases 1, 2, 3 the value is mapped to a _numeric term_, in case 4 to a _symbolic constant_, while in case _5_ to a _string constant_. Such directives have a global impact: they are applied to each occurrence of the external predicate they are referring to, and can be specified at any point within an ASP program.
 
-We remark that, in previous I-DLV versions, this conversion policies were allowed by means of global [annotations](https://github.com/DeMaCS-UNICAL/I-DLV/wiki#inline-customization-annotations) of the form:
+We remark that, in previous _I-DLV_ versions, this conversion policies were allowed by means of global [annotations](https://github.com/DeMaCS-UNICAL/I-DLV/wiki#inline-customization-annotations) of the form:
 
         %@global_external_predicate_conversion(@predicate=&p,@type=@T_1, ..., @T_N)
 
@@ -195,4 +200,128 @@ Moreover, this directive is implemented through a rewriting strategy that adopts
 The head atom has predname as name, and contains a number of variables that corresponds to predarity, while the body contains an external atom &sparqlEndPoint in charge of performing the remote query. 
 
 Regards the efficiency, we observed that, typically, even if the remote directive involves the invocation of external python code, it might be convenient in case of large datasets with an intrinsic complex graph model. 
+
+# Default External Atoms and List Terms
+
+From version 1.5, _I-DLV_ provides a wide set of <i>built-in</i> functions with predefined semantics: their syntax is in line with that of **python external atoms** and as in the case of **python external atoms**, default external atoms are completely evalutated at grounding time. Default external atoms provides ready-to-use features to manage integers, strings and list terms. They can be used as assignments, i.e., to generate new values for output variables, or in comparisons, i.e., to check if the specified conditions holds. However, since all these functionalities, described below, are intenally implemented within the system, for their usage it is not needed any python script.
+
+An default external literal is either not e or e, where e is a default external atom, and the symbol not represents default negation.
+
+Nevertheless, users can redefine the semantics of such default external atoms. In particular, a built-in function can be redefined by providing as input to _I-DLV_ a python script with .py extension, specifying a function with the same name and parameters; in this case, the user externally provided sematics is used in place of the default internal one. In this case, one can still force the system to adopt the default semantics via the command line option `--default-external-atom`.
+
+## Arithmetic Facilities
+
+| Atom  | Semantics in Assignment | Semantics in Comparison | Constraints|
+| ---------- | ---------- | ---------- | ---------- |
+|`&abs(X;Z)`| assigns the absolute value of _X_ to _Z_| true iff <img src="https://latex.codecogs.com/svg.latex?&space;Z=\vert X\vert" /> holds| _X_ must be an integer|
+| `&int(X,Y;Z)`| generates all _Z_ integers s.t. <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Z\leq Y" /> | true iff <img src="https://latex.codecogs.com/svg.latex?&space;X\leq \textbf{Z}\leq Y" /> holds| _X_ and _Y_ must be integers and <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Y" />|
+| `&mod(X,Y;Z)`<sup>1</sup>| assigns the result of <img src="https://latex.codecogs.com/svg.latex?&space;X\%Y" /> to _Z_| true iff <img src="https://latex.codecogs.com/svg.latex?&space;\textbf{Z}=X\%Y" /> holds| _X_ and _Y_ must be integers and <img src="https://latex.codecogs.com/svg.latex?&space; Y\neq0" />|
+| `&rand(X,Y;Z)`| assigns a random number to _Z_ s.t. <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Z\leq Y" /> | true iff _Z_ is equal to the selected random number| _X_ and _Y_ must be integers and <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Y" />|
+| `&sum(X,Y;Z)`<sup>2</sup>| assigns the result of <img src="https://latex.codecogs.com/svg.latex?&space;X+Y" /> to _Z_| true iff <img src="https://latex.codecogs.com/svg.latex?&space;\textbf{Z}=X+Y" /> holds| _X_ and _Y_ must be integers|
+
+<sup>1</sup> It can also be expressed using a built-in atom of form: `Z=X\Y`. Notice that in this case _Z_ must be bounded in order to make the rule safe, i.e., it must be contained within a positive literal or involved within an assignment. <br>
+<sup>2</sup> It can also be expressed using a standard built-in atom of form: `Z=X+Y`.
+
+**Example**
+
+Input program:
+```asp
+number(Z) :- &int(-3,3;Z).
+even(Z) :- number(Z), &mod(Z,2;0).
+odd(Z) :- number(Z), not &mod(Z,2;0).
+```
+Instantiation output:
+```asp
+number(-3). number(-2). number(-1). number(0). number(1). number(2). number(3).
+even(-2). even(0). even(2).
+odd(-3). odd(-1). odd(1). odd(3).
+```
+
+## Strings Facilities
+
+| Atom  | Behaviour in Assignment | Behaviour in Comparison | Constraints|
+| -------------------- | ---------- | ---------- | ---------- |
+| `&append_str(X,Y;Z)`| appends _Y_ to _X_, the resulting string is assigned to _Z_ | true iff _Z_ is equal to the string obtained appending _Y_ to _X_|_X_, _Y_ and _Z_ can be numeric, symbolic or string constants |
+| `&length_str(X;Z)`<sup>1</sup>| assigns the length of _X_ to _Z_ | true iff <img src="https://latex.codecogs.com/svg.latex?&space;Z=len(X)" />holds| _X_ can be numeric, symbolic or string constant. _Z_ must be an integer|
+| `&member_str(X,Y;)`| - | true iff _Y_  contains _X_| _X_ and _Y_ can be numeric, symbolic or string constants |
+| `&reverse_str(X;Z)`<sup>1</sup>| computes the reverse of _X_, the resulting string is assigned to _Z_| true iff _Z_ is equal to the reverse of _X_| _X_ and _Z_ can be numeric, symbolic or string constants |
+| `&sub_str(X,Y,W;Z)`| generates a substring of _W_ starting from _X_ to _Y_, the resulting string is assigned to _Z_ | true iff _Z_ is equal to the substring of _W_ starting from _X_ to _Y_| _X_ and _Y_ must be integers s.t. <img src="https://latex.codecogs.com/svg.latex?&space;1 \leq X \leq Y \leq len(W)" />. _W_ must be either a symbolic or string constant, _Z_ must be string constants|
+| `&to_qstr(X;Z)`| if necessary, transforms _X_ to a "quoted" string (i.e. a string constant) and assigns it to _Z_ | true iff _Z_ is equal to the quoted version of _X_| _X_ can be numeric, symbolic or string constant. _Z_ must be a string constants |
+
+<sup>1</sup> it is able to deal with strings containing special characters performing an internal conversion from the UTF-8 encoding to the UTF-16 one. The command line option `--no-string-conversion` can be used to disable this conversion.
+
+**Example**
+
+Input facts:
+```asp
+str(123). str("23"). str(abc). str("xyz").
+```
+Input program:
+```asp
+sub_str(W,Z) :- str(W), &length_str(W;Z1), Z1>=3, &to_qstr(W;W1), &sub_str(2,3,W1;Z).
+rev_str(X,Z) : -str(X), &reverse_str(X;Z).
+```
+Instantiation output:
+```asp
+str(123). str("23"). str(abc). str("xyz").
+sub_str(123,"23"). sub_str(abc,"bc"). sub_str("xyz","yz").
+rev_str(123,"321"). rev_str("23","32"). rev_str(abc,cba). rev_str("xyz","zyx").
+
+```
+
+## List Terms
+List terms belong to the class of _complex terms_. In particular, a **list term** is a sequence of any size
+composed both by "normal" and complex terms and can be of two forms:
+* <img src="https://latex.codecogs.com/svg.latex?&space;[t_1; \cdots ; t_n]"/>, where <img src="https://latex.codecogs.com/svg.latex?&space;t_1; \cdots ; t_n"/> are terms;
+* <img src="https://latex.codecogs.com/svg.latex?&space;[h|t]"/>, where _h_ is a term (the head of the list), while, _t_ is a list of terms (the tail
+of the list).
+
+From version 1.5, _I-DLV_  fully supports these list terms and provides several default external atoms designed to facilitate their usage.
+
+| Atom  | Behaviour in Assignment | Behaviour in Comparison | Constraints|
+| ---------- | ---------- | ---------- | ---------- |
+| `&append(L1,L2;LR)`| appends _L2_ to _L1_, the resulting list is assigned to _LR_ | true iff _LR_ is equal to the list obtained appending _L2_ to _L1_| _L1_ and _L2_ must be list terms, _LR_ must be either a variable or a list term|
+| `&delNth(L,P;LR)`| deletes the element at position _P_ in _L_, the resulting list is assigned to _LR_ | true iff _LR_ is equal to the list obtained deleting the _P_-th element from _L_| _L_ must be a list terms, _LR_ must be either a variable or a list term and _P_ must be an integer s.t. <img src="https://latex.codecogs.com/svg.latex?&space;1\leq P \leq len(L)" />|
+| `&flatten(L;LR)`| flattens _L_ and assigns the resulting list to _LR_ | true iff _LR_ is equal to the list obtained by flattening the list term _L_| _L_ must be a list term, _LR_ must be either a variable or a list term|
+| `&head(L;E)`| assigns the head of _L_ to _E_ | true iff _E_ is equal to the head of _L_| _L_ must be a list term|
+| `&insLast(L,E;LR)`| appends _E_ to _L_, the resulting list is assigned to _LR_ | true iff _LR_ is equal to the list obtained appending _E_ to _L_| _L_ must be a list term, _LR_ must be either a variable or a list term|
+| `&insNth(L,E,P;LR)`| inserts _E_ at position _P_ of _L_,the resulting list is assigned to _LR_|is true iff _LR_ is a list obtained by inserting the term _E_ into _L_ at position _P_| _L_ must be a list term, _LR_ must be either a variable or a list term, _P_ must be an integer s.t. <img src="https://latex.codecogs.com/svg.latex?&space;1 \leq P \leq len(L)" />|
+| `&last(L;E)`| assigns the last element of _L_ to _E_ | true iff _E_ is equal to the last element of _L_| _L_ must be a list term|
+| `&length(L;Z)`| assigns the len of _L_ to _Z_ | true iff  <img src="https://latex.codecogs.com/svg.latex?&space;Z=len(X) " /> holds| _L_ must be a list term, _Z_ must be either a variable or an integer|
+| `&member(E,L;)`| - | true iff _L_  contains the term _E_|_L_ must be a list term|
+| `&memberNth(L,P;E)`| assigns to _E_ the term contained at position _P_ of _L_ | true iff _E_ is equal to the element at position _P_ in _L_|_L_ must be a list terms and _P_ must be an integer s.t. <img src="https://latex.codecogs.com/svg.latex?&space;1\leq P \leq len(L)" />|
+| `&reverse(L;LR)`| computes the reverse of _L_, the reversed string is assigned to _LR_| true iff _LR_ is equal to the reverse of _L_| _L_ must be a list term, _LR_ must be either a variable or a list term|
+| `&reverse_r(L;LR)`| computes the reverse of _L_ and of all nested list terms, the reversed L is assigned to _LR_| true iff _LR_ is equal to the list obtained by reversing _L_ and all nested list terms| _L_ must be a list term, _LR_ must be either a variable or a list term|
+| `&delete(E,L;LR)`| delete all occurrences of _E_ in _L_, the resulting list is assigned to _LR_ | true iff _LR_ is equal to the list obtained by removing all occurrences of _E_ in _L_ |_L_ must be a list term, _LR_ must be either a variable or a list term|
+| `&delete_r(E,L;LR)`| delete all occurrences of _E_ in _L_ and in all the nested list, the resulting list is assigned to _LR_ | true iff _LR_ is equal to the list obtained by removing all occurrences of _E_  in _L_ and in all nested list terms|_L_ must be list term, _LR_ must be either a variable or a list term|
+| `&subList(L1,L2;)`| - | true iff _L1_ is a subL of _L2_|_L1_ and _L2_ must be list terms|
+| `&tail(L;E)`| assigns the tail of _L_ to _E_ | true iff _E_ is equal to the tail of _L_| _L_ must be a list term|
+
+**Example**
+
+Input facts:
+```asp
+list([1,2,3]). list([[1,2]|[3,4,[5,6]]]).
+```
+Input program:
+```asp
+flattened_list(Z):-list(L),&flatten(L;Z).
+reverse(Z):-list(L),&reverse(L;Z).
+recursive_reverse(Z):-list(L),&reverse_r(L;Z).
+delete_element(Z):-list(L),&delete(2,L;Z).
+recursive_delete_element(Z):-list(L),&delete_r(2,L;Z).
+head(Z):-list(L),&head(L;Z).
+tail(Z):-list(L),&tail(L;Z).
+```
+Instantiation output:
+```asp
+list([1,2,3]). list([[1,2],3,4,[5,6]]).
+flattened_list([1,2,3]). flattened_list([1,2,3,4,5,6]).
+reverse([3,2,1]). reverse([[5,6],4,3,[1,2]]).
+recursive_reverse([3,2,1]). recursive_reverse([[6,5],4,3,[2,1]]).
+delete_element([1,3]). delete_element([[1,2],3,4,[5,6]]).
+recursive_delete_element([1,3]). recursive_delete_element([[1],3,4,[5,6]]).
+head(1). head([1,2]).  
+tail([2,3]). tail([3,4,[5,6]]).
+```
 
