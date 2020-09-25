@@ -1,9 +1,9 @@
 # I-DLV
 
-_I-DLV_ is intended as the new intelligent grounder of the logic-based Artificial Intelligence system [DLV](http://www.dlvsystem.com): it is an Answer Set Programming (ASP) instantiator that natively supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language. _I-DLV_ core instantiation mechanism is based on semi-naive database techniques that proved to be reliable and efficient over a huge number of scenarios, especially when domain extensions are very large. _I-DLV_ is also a full-fledged deductive database system, supporting query answering powered by the Magic Sets technique.
+_I-DLV_ is a full-fleged Answer Set Programming and Datalog reasoner. It supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language; nevertheless, the system supports additional linguistic extensions such as list terms and external atoms. _I-DLV_ is also a full-fledged deductive database system, supporting query answering powered by the Magic Sets technique.
+_I-DLV_ has also been integrated as the grounding module of the completely renewed second version of the logic-based Artificial Intelligence system [DLV](http://www.dlvsystem.com).
 
 ### How to cite I-DLV
-
 
 [<img src="https://cdn.iconscout.com/icon/free/png-256/quote-16-433627.png" alt title="Cite" width="13" height="13" />](https://dblp.org/rec/bibtex/conf/aiia/CalimeriFPZ16)
 [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="See on dblp.org" />](https://dblp.org/rec/conf/aiia/CalimeriFPZ16) Francesco Calimeri, Davide Fuscà, Simona Perri, Jessica Zangari: I-DLV: The New Intelligent Grounder of dlv. AI*IA 2016: 192-207
