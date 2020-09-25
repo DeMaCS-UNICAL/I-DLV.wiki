@@ -1,15 +1,17 @@
 I-DLV is intended as a tool to ease the interoperability of ASP with external sources of
 knowledge. To comply with this purpose, its input language, still supporting [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.01c.pdf), has also been enriched with explicit constructs for demanding computations to external components as well as internally handled facilities for handling list terms, strings, etc.
 
+Further details are reported hereafter and in the related literature:
+
+[<img src="https://cdn.iconscout.com/icon/free/png-256/quote-16-433627.png" alt title="Cite" width="13" height="13" />](https://dblp.org/conf/aiia/CalimeriFPZ17)
+[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="See on dblp.org" />](https://dblp.org/conf/aiia/CalimeriFPZ17) Francesco Calimeri, Davide Fuscà, Simona Perri, Jessica Zangari. External Computations and Interoperability in the New DLV Grounder. AI*IA 2017: 172-185
+
 # Download
 Different binaries are available; please, have a look at the [release section](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
 # Python External Atoms
 
-Users can provide via python scripts with ".py" extension externally defined functionalities. Further details are reported hereafter and in the related literature:
-
-[<img src="https://cdn.iconscout.com/icon/free/png-256/quote-16-433627.png" alt title="Cite" width="13" height="13" />](https://dblp.org/conf/aiia/CalimeriFPZ17)
-[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="See on dblp.org" />](https://dblp.org/conf/aiia/CalimeriFPZ17) Francesco Calimeri, Davide Fuscà, Simona Perri, Jessica Zangari. External Computations and Interoperability in the New DLV Grounder. AI*IA 2017: 172-185
+Users can provide via python scripts with ".py" extension externally defined functionalities. 
 
 ## Syntax and Intuitive Semantics
 
@@ -203,7 +205,7 @@ Regards the efficiency, we observed that, typically, even if the remote directiv
 
 # Default External Atoms and List Terms
 
-From version 1.5, _I-DLV_ provides a wide set of <i>built-in</i> functions with predefined semantics: their syntax is in line with that of **python external atoms** and as in the case of **python external atoms**, default external atoms are completely evalutated at grounding time. Default external atoms provides ready-to-use features to manage integers, strings and list terms. They can be used as assignments, i.e., to generate new values for output variables, or in comparisons, i.e., to check if the specified conditions holds. However, since all these functionalities, described below, are intenally implemented within the system, for their usage it is not needed any python script.
+From version 1.5, _I-DLV_ provides a wide set of <i>built-in</i> functions with predefined semantics: their syntax is in line with that of **python external atoms** and as in the case of **python external atoms**, default external atoms are completely evaluated at grounding time. Default external atoms provides ready-to-use features to manage integers, strings and list terms. They can be used as assignments, i.e., to generate new values for output variables, or in comparisons, i.e., to check if the specified conditions holds. However, since all these functionalities, described below, are intenally implemented within the system, for their usage it is not needed any python script.
 
 An default external literal is either not e or e, where e is a default external atom, and the symbol not represents default negation.
 
