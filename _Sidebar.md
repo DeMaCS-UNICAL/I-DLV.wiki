@@ -8,9 +8,9 @@
 
 ***
 ### External Computations, Interoperability and Linguistic Extensions
-1. [Python External Atoms](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations-and-Interoperability-via-I-DLV#python-external-atoms)
-2. [Native Directives](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations-and-Interoperability-via-I-DLV#native-directives)
-2. [Default External Atoms and List Terms](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations-and-Interoperability-via-I-DLV#default-external-atoms-and-list-terms)
+1. [Python External Atoms](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations,-Interoperability-and-Linguistic-Extensions#python-external-atoms)
+2. [Native Directives](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations,-Interoperability-and-Linguistic-Extensions#native-directives)
+2. [Default External Atoms and List Terms](https://github.com/DeMaCS-UNICAL/I-DLV/wiki/External-Computations,-Interoperability-and-Linguistic-Extensions#default-external-atoms-and-list-terms)
 
 ***
 ### Incremental IDLV
