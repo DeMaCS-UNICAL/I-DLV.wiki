@@ -205,7 +205,7 @@ Regards the efficiency, we observed that, typically, even if the remote directiv
 
 # Default External Atoms and List Terms
 
-From version 1.5, _I-DLV_ provides a wide set of <i>built-in</i> functions with predefined semantics: their syntax is in line with that of **python external atoms** and as in the case of **python external atoms**, default external atoms are completely evaluated at grounding time. Default external atoms provides ready-to-use features to manage integers, strings and list terms. They can be used as assignments, i.e., to generate new values for output variables, or in comparisons, i.e., to check if the specified conditions holds. However, since all these functionalities, described below, are intenally implemented within the system, for their usage it is not needed any python script.
+From version 1.1.5, _I-DLV_ provides a wide set of <i>built-in</i> functions with predefined semantics: their syntax is in line with that of **python external atoms** and as in the case of **python external atoms**, default external atoms are completely evaluated at grounding time. Default external atoms provides ready-to-use features to manage integers, strings and list terms. They can be used as assignments, i.e., to generate new values for output variables, or in comparisons, i.e., to check if the specified conditions holds. However, since all these functionalities, described below, are intenally implemented within the system, for their usage it is not needed any python script.
 
 An default external literal is either not e or e, where e is a default external atom, and the symbol not represents default negation.
 
@@ -278,7 +278,7 @@ composed both by "normal" and complex terms and can be of two forms:
 * <img src="https://latex.codecogs.com/svg.latex?&space;[h|t]"/>, where _h_ is a term (the head of the list), while, _t_ is a list of terms (the tail
 of the list).
 
-From version 1.5, _I-DLV_  fully supports these list terms and provides several default external atoms designed to facilitate their usage.
+From version 1.1.5, _I-DLV_  fully supports these list terms and provides several default external atoms designed to facilitate their usage.
 
 | Atom  | Behaviour in Assignment | Behaviour in Comparison | Constraints|
 | ---------- | ---------- | ---------- | ---------- |
