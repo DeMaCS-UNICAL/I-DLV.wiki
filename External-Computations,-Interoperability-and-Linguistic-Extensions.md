@@ -247,8 +247,8 @@ odd(-3). odd(-1). odd(1). odd(3).
 | `&length_str(X;Z)`<sup>1</sup>| assigns the length of _X_ to _Z_ | true iff <img src="https://latex.codecogs.com/svg.latex?&space;Z=len(X)" />holds| _X_ can be numeric, symbolic or string constant. _Z_ must be an integer|
 | `&member_str(X,Y;)`| - | true iff _Y_  contains _X_| _X_ and _Y_ can be numeric, symbolic or string constants |
 | `&reverse_str(X;Z)`<sup>1</sup>| computes the reverse of _X_, the resulting string is assigned to _Z_| true iff _Z_ is equal to the reverse of _X_| _X_ and _Z_ can be numeric, symbolic or string constants |
-| `&sub_str(X,Y,W;Z)`| generates a substring of _W_ starting from _X_ to _Y_, the resulting string is assigned to _Z_ | true iff _Z_ is equal to the substring of _W_ starting from _X_ to _Y_| _X_ and _Y_ must be integers s.t. <img src="https://latex.codecogs.com/svg.latex?&space;1 \leq X \leq Y \leq len(W)" />. _W_ must be either a symbolic or string constant, _Z_ must be string constants|
-| `&to_qstr(X;Z)`| if necessary, transforms _X_ to a "quoted" string (i.e. a string constant) and assigns it to _Z_ | true iff _Z_ is equal to the quoted version of _X_| _X_ can be numeric, symbolic or string constant. _Z_ must be a string constants |
+| `&sub_str(X,Y,W;Z)`| generates a substring of _W_ starting from _X_ to _Y_, the resulting string is assigned to _Z_ | true iff _Z_ is equal to the substring of _W_ starting from _X_ to _Y_| _X_ and _Y_ must be integers s.t. <img src="https://latex.codecogs.com/svg.latex?&space;1 \leq X \leq Y \leq len(W)" />. _W_ must be either a symbolic or string constant, _Z_ must be a string constant|
+| `&to_qstr(X;Z)`| if necessary, transforms _X_ to a "quoted" string (i.e. a string constant) and assigns it to _Z_ | true iff _Z_ is equal to the quoted version of _X_| _X_ can be numeric, symbolic or string constant. _Z_ must be a string constant |
 
 <sup>1</sup> it is able to deal with strings containing special characters performing an internal conversion from the UTF-8 encoding to the UTF-16 one. The command line option `--no-string-conversion` can be used to disable this conversion.
 
