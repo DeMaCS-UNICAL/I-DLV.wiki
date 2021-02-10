@@ -1,7 +1,7 @@
 # I-DLV
 
 _I-DLV_ is a full-fledged Answer Set Programming and Datalog reasoner. It supports the [ASP-Core-2](https://www.mat.unical.it/aspcomp2013/files/ASP-CORE-2.03c.pdf) standard language; nevertheless, the system supports additional linguistic extensions such as list terms and external atoms. _I-DLV_ is also a full-fledged deductive database system, supporting query answering powered by the Magic Sets technique.
-_I-DLV_ has also been integrated as the grounding module of the completely renewed second version of the logic-based Artificial Intelligence system [DLV](http://www.dlvsystem.com).
+_I-DLV_ has also been integrated as the grounding module of the completely renewed second version of the logic-based Artificial Intelligence system [DLV](https://dlv.demacs.unical.it).
 
 ### How to cite I-DLV
 
