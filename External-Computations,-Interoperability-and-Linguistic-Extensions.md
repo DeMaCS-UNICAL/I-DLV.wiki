@@ -9,6 +9,8 @@ Further details are reported hereafter and in the related literature:
 # Download
 Different binaries are available; please, have a look at the [release section](https://github.com/DeMaCS-UNICAL/I-DLV/releases).
 
+Please note that Python external atoms and native directive are only provided with I-DLV releases supporting Python, whereas list terms and default external atoms are supported also by standalone I-DLV releases (starting from version 1.1.5).
+
 # Python External Atoms
 
 Users can provide via python scripts with ".py" extension externally defined functionalities. 
