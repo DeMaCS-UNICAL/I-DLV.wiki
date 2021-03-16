@@ -218,10 +218,10 @@ Nevertheless, users can redefine the semantics of such default external atoms. I
 | Atom  | Semantics in Assignment | Semantics in Comparison | Constraints|
 | ---------- | ---------- | ---------- | ---------- |
 |`&abs(X;Z)`| assigns the absolute value of _X_ to _Z_| true iff <img src="https://latex.codecogs.com/svg.latex?&space;Z=\vert X\vert" /> holds| _X_ must be an integer|
-| `&int(X,Y;Z)`| generates all _Z_ integers s.t. <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Z\leq Y" /> | true iff <img src="https://latex.codecogs.com/svg.latex?&space;X\leq \textbf{Z}\leq Y" /> holds| _X_ and _Y_ must be integers and <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Y" />|
+| `&int(X,Y;Z)`| generates all _Z_ integers s.t. <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Z\leq Y" /> | true iff <img src="https://latex.codecogs.com/svg.latex?&space;X\leq \textbf{Z} \leq Y" /> holds| _X_ and _Y_ must be integers and <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Y" />|
 | `&mod(X,Y;Z)`<sup>1</sup>| assigns the result of <img src="https://latex.codecogs.com/svg.latex?&space;X\%Y" /> to _Z_| true iff <img src="https://latex.codecogs.com/svg.latex?&space;\textbf{Z}=X\%Y" /> holds| _X_ and _Y_ must be integers and <img src="https://latex.codecogs.com/svg.latex?&space; Y\neq0" />|
 | `&rand(X,Y;Z)`| assigns a random number to _Z_ s.t. <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Z\leq Y" /> | true iff _Z_ is equal to the selected random number| _X_ and _Y_ must be integers and <img src="https://latex.codecogs.com/svg.latex?&space;X\leq Y" />|
-| `&sum(X,Y;Z)`<sup>2</sup>| assigns the result of <img src="https://latex.codecogs.com/svg.latex?&space;X+Y" /> to _Z_| true iff <img src="https://latex.codecogs.com/svg.latex?\textbf{Z}=X+Y" /> holds| _X_ and _Y_ must be integers|
+| `&sum(X,Y;Z)`<sup>2</sup>| assigns the result of <img src="https://latex.codecogs.com/svg.latex?&space;X+Y" /> to _Z_| true iff <img src="https://latex.codecogs.com/svg.latex?&space;\textbf{Z} =X+Y" /> holds| _X_ and _Y_ must be integers|
 
 <sup>1</sup> It can also be expressed using a built-in atom of form: `Z=X\Y`. Notice that in this case _Z_ must be bounded in order to make the rule safe, i.e., it must be contained within a positive literal or involved within an assignment. <br>
 <sup>2</sup> It can also be expressed using a standard built-in atom of form: `Z=X+Y`.
