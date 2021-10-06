@@ -7,11 +7,12 @@ allows repeated "shots" in which previous instantiations are reused and updated 
 <a name="papers"></a>
 [<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Journal Article" width="12" height="12" />](https://dblp.org/rec/journals/tplp/CalimeriIPPZ19) [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1017/S1471068419000292) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/bibtex/journals/tplp/CalimeriIPPZ19) [Francesco Calimeri, Giovambattista Ianni, Francesco Pacenza, Simona Perri, Jessica Zangari: Incremental Answer Set Programming with Overgrounding. TPLP 2019: 957-973](https://doi.org/10.1017/S1471068419000292)
 
+[<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Journal Article" width="12" height="12" />](https://dblp.org/rec/journals/tplp/IanniPZ20) [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1017/S147106842000040X) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/bibtex/journals/tplp/IanniPZ20) [Giovambattista Ianni and Francesco Pacenza and Jessica Zangari: Incremental maintenance of overgrounded logic programs with tailored simplifications. TPLP 2020: 719-734](https://doi.org/10.1017/S147106842000040X)
 
 <a name="download"></a>
 
 ## ICLP 2020 Submission - Additional Material
-Please, refer to this [page](https://github.com/DeMaCS-UNICAL/Incremental-maintenance-of-overgrounded-logic-programs-with-tailored-simplifications/wiki) for the additional material related to ICLP 2020 submission.
+Please, refer to this [page](https://github.com/DeMaCS-UNICAL/Incremental-maintenance-of-overgrounded-logic-programs-with-tailored-simplifications/wiki) for the additional material related to ICLP 2020 paper.
 
 # Download
 You can download a _beta_ release of _I<sup>2</sup>DLV_ [here](https://www.mat.unical.it/pacenza/storage/incremental-idlv/idlv-incremental.zip).
